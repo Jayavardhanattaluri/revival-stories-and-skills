@@ -15,7 +15,7 @@ export const Route = createFileRoute("/api/og")({
     handlers: {
       GET: async ({ request }) => {
         const { searchParams } = new URL(request.url);
-        const title = escapeXml((searchParams.get("title") ?? "KanProkagno Innovation").slice(0, 100));
+        const title = escapeXml((searchParams.get("title") ?? "Kanprokagno Innovation").slice(0, 100));
         const description = escapeXml(
           (searchParams.get("description") ?? "Technology solutions, products, and training.").slice(0, 180),
         );

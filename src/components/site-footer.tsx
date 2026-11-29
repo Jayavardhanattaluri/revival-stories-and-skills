@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Linkedin, MapPin, Phone, Mail } from "lucide-react";
+import { Facebook, Linkedin, Twitter, MapPin, Phone, Mail } from "lucide-react";
 
 const socialLinks = [
+  { label: "Twitter", href: "https://twitter.com/kanprokagno", Icon: Twitter },
   { label: "Facebook", href: "https://www.facebook.com/kanprokagno", Icon: Facebook },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/kanprokagno", Icon: Linkedin },
-  { label: "Instagram", href: "https://www.instagram.com/kanprokagno", Icon: Instagram },
 ];
 
 export function SiteFooter() {

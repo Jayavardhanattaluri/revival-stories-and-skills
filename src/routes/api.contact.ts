@@ -55,7 +55,10 @@ export const Route = createFileRoute("/api/contact")({
         const emailPassword = process.env["EMAIL_PASSWORD"];
         const adminEmail = process.env["ADMIN_EMAIL"];
         if (!emailId || !emailPassword || !adminEmail) {
-          return Response.json({ success: true, notificationsSent: false }, { status: 201 });
+          return Response.json(
+            { success: true, message: "Contact created successfully", notificationsSent: false },
+            { status: 201 },
+          );
         }
 
         const safeName = escapeHtml(parsed.data.name);
@@ -91,10 +94,16 @@ export const Route = createFileRoute("/api/contact")({
             }),
           ]);
 
-          return Response.json({ success: true, notificationsSent: true }, { status: 201 });
+          return Response.json(
+            { success: true, message: "Contact created successfully", notificationsSent: true },
+            { status: 201 },
+          );
         } catch (error) {
           console.error("Contact message was saved, but Gmail notification delivery failed", error);
-          return Response.json({ success: true, notificationsSent: false }, { status: 201 });
+          return Response.json(
+            { success: true, message: "Contact created successfully", notificationsSent: false },
+            { status: 201 },
+          );
         }
       },
     },

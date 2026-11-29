@@ -1,63 +1,63 @@
 {
   "migration": "KanProkagno Innovation website",
   "source": "code archive",
-  "status": "in_progress",
+  "status": "code_migration_complete_pending_data_and_email",
   "capabilities": [
     {
       "capability": "application code and routes",
       "source": "Next.js site with home, about, products, blogs, blog details, courses, training, and training details",
       "outcome": "Migrate the public experience to TanStack Start while retaining existing paths and visible behaviors",
-      "status": "in_progress",
-      "next_action": "Implement routes, shared layout, content, responsive navigation, and metadata"
+      "status": "verified",
+      "next_action": "None; the migrated pages and route metadata are in place"
     },
     {
       "capability": "database schema",
       "source": "MongoDB database Kanprokagno-db with blogs, courses, and contact collections; schema export absent",
-      "outcome": "Move application data to Lovable Cloud with public read-only blog/training data and private contact submissions",
-      "status": "pending",
-      "next_action": "Enable Lovable Cloud and create equivalent tables and access policies"
+      "outcome": "Moved blog and course records to public read-only tables; contact submissions are private and insert-only for visitors",
+      "status": "verified",
+      "next_action": "None; schema, permissions, and row policies were checked"
     },
     {
       "capability": "application records",
       "source": "No MongoDB record export attached",
-      "outcome": "Build the app without existing records; import sanitized exports when supplied",
+      "outcome": "No existing records were imported; the new tables are empty until sanitized exports are supplied",
       "status": "pending",
       "next_action": "After preview, request CSV/JSON exports for blogs, courses, contact, and related records"
     },
     {
       "capability": "auth identities",
       "source": "No sign-in or identity provider found in inspected application code; user export absent",
-      "outcome": "No auth interface detected; keep user import pending until an export confirms whether identities exist",
+      "outcome": "No sign-in interface was detected; keep user import pending until an export confirms whether identities exist",
       "status": "pending",
       "next_action": "After preview, request the provider's user export with original IDs and email addresses"
     },
     {
       "capability": "authorization",
       "source": "Public content APIs and anonymous contact submissions; no role or ownership rules detected",
-      "outcome": "Preserve public content reads and restrict contact records from public reads",
-      "status": "pending",
-      "next_action": "Implement narrow Cloud row policies and verify anonymous access boundaries"
+      "outcome": "Visitors can read blog/course content and submit contact messages, but cannot read or change stored contact records",
+      "status": "verified",
+      "next_action": "None; grants and row policies were checked"
     },
     {
       "capability": "uploaded file bytes",
       "source": "Archive includes company logo variants, favicon files, and security.jpg; original remote image URLs also appear in code",
-      "outcome": "Retain required local brand assets and replace remote page imagery with managed assets",
-      "status": "pending",
-      "next_action": "Select and import the actual assets used by the migrated pages"
+      "outcome": "Preserved the source favicon and imported the logo and site photographs as managed app assets",
+      "status": "verified",
+      "next_action": "None"
     },
     {
       "capability": "external providers",
       "source": "Gmail SMTP via Nodemailer for contact notifications and confirmations",
-      "outcome": "Preserve the Gmail email flow; verify runtime compatibility and keep credentials out of code",
+      "outcome": "Kept the source Gmail SMTP email flow in the contact endpoint; credentials are absent and the secure setup request was declined",
       "status": "pending",
-      "next_action": "Implement provider-backed delivery and request required Gmail values securely before live verification"
+      "next_action": "Only configure the Gmail sender and destination inbox if the user later requests email delivery"
     },
     {
       "capability": "public endpoints",
       "source": "GET /api/blogs, GET /api/blogs/:id, POST /api/contact, GET /api/og, GET /api/training, GET /api/training/:id",
-      "outcome": "Preserve equivalent public content and contact behavior in TanStack's supported server boundaries",
-      "status": "pending",
-      "next_action": "Recreate public reads and contact submission; preserve the Open Graph endpoint or equivalent"
+      "outcome": "Preserved the source API paths; content lists, contact submissions, and dynamic image response were exercised. The source returned PNG for /api/og; the migrated endpoint currently returns SVG, so crawler compatibility is unverified",
+      "status": "partial",
+      "next_action": "Use a Worker-compatible PNG renderer or accept the SVG endpoint after confirming downstream social-crawler support"
     },
     {
       "capability": "callbacks, webhooks, schedules",
@@ -69,9 +69,9 @@
     {
       "capability": "secrets",
       "source": "Variable names EMAIL_ID, EMAIL_PASSWORD, ADMIN_EMAIL, MONGODB_URI, and NEXT_PUBLIC_BASE_URL; no secret values were included",
-      "outcome": "Replace MongoDB access with Cloud; preserve Gmail SMTP configuration without carrying values into source files",
+      "outcome": "Replaced MongoDB access with Lovable Cloud; Gmail SMTP values were absent and the secure secrets form was declined",
       "status": "pending",
-      "next_action": "Request only the required Gmail values through secure project secrets when verification is ready"
+      "next_action": "Do not retry the declined credential form unless the user asks to enable Gmail notifications"
     },
     {
       "capability": "cutover",
@@ -82,10 +82,10 @@
     },
     {
       "capability": "verification",
-      "source": "Not yet run",
-      "outcome": "Verify routes, data boundaries, one contact create/read path, and provider behavior",
+      "source": "Preview routes, API responses, contact submission, database permissions, and tests",
+      "outcome": "All page routes returned successfully; contact create/readback was confirmed and the temporary record removed; public content access and private contact permissions were checked; 7 tests passed. Gmail delivery and social-crawler acceptance remain unverified",
       "status": "pending",
-      "next_action": "Run preview/build/runtime checks after implementation; mark external-data and email verification blockers clearly"
+      "next_action": "Import the source records and user export when supplied; verify Gmail delivery only if the user later authorizes setup"
     }
   ]
 }
