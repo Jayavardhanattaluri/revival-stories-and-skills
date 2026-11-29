@@ -1,6 +1,20 @@
-import { ArrowRight, Check } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  Eye,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
 
+import { GlassPanel } from "@/components/editorial/glass-panel";
+import { MediaFrame } from "@/components/editorial/media-frame";
+import { Reveal } from "@/components/editorial/reveal";
+import { SectionHeader } from "@/components/editorial/section-header";
 import { Button } from "@/components/ui/button";
 import { companyPrinciples, teamMembers } from "@/lib/company-content";
 import { siteAssets } from "@/lib/site-assets";
@@ -8,22 +22,55 @@ import { siteAssets } from "@/lib/site-assets";
 const values = [
   {
     title: "Innovation",
-    description: "We explore new ideas and technologies to create useful, forward-looking solutions.",
+    description:
+      "We explore new ideas and technologies to create useful, forward-looking solutions.",
+    Icon: Sparkles,
   },
   {
     title: "Integrity",
     description: "We build trust through transparency, accountability, and thoughtful decisions.",
+    Icon: ShieldCheck,
   },
   {
     title: "Excellence",
     description: "We aim for high-quality work that helps clients reach their goals.",
+    Icon: Award,
   },
 ];
 
+const principleIcons = {
+  Vision: Eye,
+  Mission: Target,
+  Objective: TrendingUp,
+  KanProkagno: Zap,
+} as const;
+
 const showcaseImages = [
-  { src: siteAssets.iotHero, alt: "Connected devices representing Internet of Things solutions" },
-  { src: siteAssets.droneHero, alt: "Drone technology used for aerial work" },
-  { src: siteAssets.learningService, alt: "Digital learning and product-based training" },
+  {
+    src: siteAssets.iotHero,
+    alt: "Connected devices representing Internet of Things solutions",
+    label: "Connected systems",
+    meta: "IoT & embedded",
+  },
+  {
+    src: siteAssets.droneHero,
+    alt: "Drone technology used for aerial work",
+    label: "Aerial intelligence",
+    meta: "Drone solutions",
+  },
+  {
+    src: siteAssets.designService,
+    alt: "A product team planning a digital interface",
+    label: "Product delivery",
+    meta: "Design · Develop · Deploy",
+  },
+];
+
+const credentials = [
+  { label: "GSTIN", value: "37AAKCK9945K1ZO" },
+  { label: "DPIIT", value: "DIPP169455" },
+  { label: "MSME", value: "UDYAM-AP-10-0065264" },
+  { label: "Based in", value: "Mangalagiri, Andhra Pradesh" },
 ];
 
 function initials(name: string) {
@@ -34,108 +81,286 @@ function initials(name: string) {
     .slice(0, 2);
 }
 
+function AboutHero() {
+  return (
+    <section className="about-page-hero" aria-label="About KanProkagno Innovation">
+      <div className="site-container about-page-hero__inner">
+        <div className="about-page-hero__copy">
+          <p className="site-eyebrow">About KanProkagno</p>
+          <h1 className="about-page-hero__title">
+            A dynamic and rapidly emerging <em>force.</em>
+          </h1>
+          <p className="about-page-hero__lead">
+            Founded to innovate and transform, KanProkagno brings technology, education, and
+            enterprise services together — with a bias for work that ships.
+          </p>
+
+          <div className="about-page-hero__actions">
+            <Button asChild size="lg">
+              <Link to="/" hash="contact">
+                Work with us
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link to="/training">Explore training</Link>
+            </Button>
+          </div>
+
+          <dl className="about-page-hero__meta">
+            <div>
+              <dt>Founded</dt>
+              <dd>2023</dd>
+            </div>
+            <div>
+              <dt>Base</dt>
+              <dd>Mangalagiri, Andhra Pradesh</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="about-page-hero__media">
+          <MediaFrame
+            src={siteAssets.learningService}
+            alt="The KanProkagno team collaborating around a shared table"
+            aspect="1 / 1.04"
+            priority
+            fallbackLabel="Our team"
+          />
+          <GlassPanel className="about-page-hero__glass">
+            <p className="site-eyebrow">Company at a glance</p>
+            <h2>KanProkagno Innovation Private Limited</h2>
+            <dl>
+              <div>
+                <dt>Focus</dt>
+                <dd>Agri-tech · Health · Energy · Education</dd>
+              </div>
+              <div>
+                <dt>Model</dt>
+                <dd>Enterprise services + practical learning</dd>
+              </div>
+              <div>
+                <dt>Delivery</dt>
+                <dd>Open-ended, product-led solutions</dd>
+              </div>
+            </dl>
+          </GlassPanel>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MissionSection() {
+  return (
+    <section className="site-section about-mission" id="mission">
+      <div className="site-container">
+        <Reveal>
+          <p className="site-eyebrow">Our mission</p>
+          <p className="about-mission__statement">
+            We deliver exceptional value through <em>innovation</em>, <em>integrity</em>, and{" "}
+            <em>excellence</em> — empowering clients with solutions that support growth.
+          </p>
+        </Reveal>
+
+        <div className="about-values">
+          {values.map((value, index) => (
+            <Reveal key={value.title} delay={index * 80}>
+              <article className="about-value">
+                <span className="about-value__index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <value.Icon size={18} aria-hidden="true" />
+                <h3>{value.title}</h3>
+                <p>{value.description}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PrinciplesSection() {
+  return (
+    <section className="site-section principles-section" id="principles">
+      <div className="site-container">
+        <SectionHeader
+          eyebrow="What guides us"
+          title={
+            <>
+              Vision, mission, and the work <em>between.</em>
+            </>
+          }
+          description="Four ideas keep the company pointed in the same direction — from the first conversation to the final delivery."
+        />
+
+        <div className="principles-grid">
+          {companyPrinciples.map((principle, index) => {
+            const Icon = principleIcons[principle.title as keyof typeof principleIcons] ?? Zap;
+
+            return (
+              <Reveal key={principle.title} delay={index * 70}>
+                <article className="principle-card">
+                  <div className="principle-card__top">
+                    <span className="principle-card__index" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="principle-card__icon" aria-hidden="true">
+                      <Icon size={18} />
+                    </span>
+                  </div>
+                  <h3>{principle.title}</h3>
+                  <p>{principle.content}</p>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ShowcaseSection() {
+  return (
+    <section className="site-section showcase-section" id="work">
+      <div className="site-container">
+        <div className="showcase-section__head">
+          <SectionHeader
+            eyebrow="Our work showcase"
+            title={
+              <>
+                Technology in <em>action.</em>
+              </>
+            }
+            description="A glimpse of the fields where our team applies practical technology and training solutions."
+          />
+          <p className="showcase-section__note">
+            From connected devices to aerial systems and product delivery.
+          </p>
+        </div>
+
+        <div className="showcase-grid">
+          {showcaseImages.map((item, index) => (
+            <Reveal key={item.label} delay={index * 80} className="showcase-item">
+              <MediaFrame src={item.src} alt={item.alt} aspect="4 / 5" fallbackLabel={item.label} />
+              <div className="showcase-caption">
+                <div>
+                  <h3>{item.label}</h3>
+                  <p>{item.meta}</p>
+                </div>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TeamSection() {
+  return (
+    <section className="site-section team-section" id="team">
+      <div className="site-container">
+        <div className="team-section__head">
+          <SectionHeader
+            eyebrow="The people behind the work"
+            title={
+              <>
+                A small, senior <em>team.</em>
+              </>
+            }
+            description="Strategy, delivery, and development sit close together — which keeps decisions fast and the work honest."
+          />
+          <p className="team-section__note">Five people. One shared standard.</p>
+        </div>
+
+        <div className="team-list">
+          {teamMembers.map((member, index) => (
+            <Reveal key={member.name} delay={index * 60}>
+              <article className="team-member">
+                <div className="team-member__initials" aria-hidden="true">
+                  {initials(member.name)}
+                </div>
+                <div className="team-member__body">
+                  <div className="team-member__top">
+                    <h3>{member.name}</h3>
+                    <span>{member.role}</span>
+                  </div>
+                  <p>{member.bio}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CredentialsBand() {
+  return (
+    <section className="credentials-band" aria-label="Registrations and credentials">
+      <div className="site-container">
+        <div className="credentials-band__head">
+          <p className="site-eyebrow">Registered &amp; recognised</p>
+          <p>Building in the open, with the paperwork to match.</p>
+        </div>
+        <dl className="credentials-grid">
+          {credentials.map((item) => (
+            <div key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function AboutCta() {
+  return (
+    <section className="about-cta">
+      <div className="site-container about-cta__inner">
+        <div>
+          <p className="site-eyebrow">Let’s collaborate</p>
+          <h2>
+            Ready to work with <em>us?</em>
+          </h2>
+          <p>
+            Tell us what you’re building. We’ll help you find the shortest path to something useful.
+          </p>
+        </div>
+        <div className="about-cta__actions">
+          <Button asChild size="lg">
+            <Link to="/" hash="contact">
+              Get in touch
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link to="/products">See our products</Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function AboutPage() {
   return (
     <>
-      <section className="site-hero min-h-[30rem]">
-        <img className="site-hero__image" src={siteAssets.iotHero} alt="Connected technology systems" />
-        <div className="site-hero__scrim" aria-hidden="true" />
-        <div className="site-hero__content">
-          <div className="site-hero__copy">
-            <p className="site-eyebrow text-primary-foreground">About our company</p>
-            <h1 className="site-hero__title">A dynamic and rapidly emerging force</h1>
-            <p className="site-hero__description">
-              Founded to innovate and transform, KanProkagno brings technology, education, and enterprise services together.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="site-section">
-        <div className="site-container">
-          <div className="site-section-heading">
-            <p className="site-eyebrow">Our mission &amp; values</p>
-            <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Technology with purpose</h2>
-            <div className="site-rule" />
-            <p className="mt-5 leading-7 text-muted-foreground">
-              We are committed to delivering exceptional value through innovation, integrity, and excellence—empowering clients with solutions that support growth.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {values.map((value) => (
-              <article className="site-card p-6" key={value.title}>
-                <div className="flex size-11 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
-                  <Check size={20} aria-hidden="true" />
-                </div>
-                <h3 className="mt-5 text-xl font-semibold">{value.title}</h3>
-                <p className="mt-3 leading-7 text-muted-foreground">{value.description}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-16 grid gap-5 lg:grid-cols-2">
-            {companyPrinciples.slice(0, 2).map((principle) => (
-              <div key={principle.title} className="border-l-4 border-brand-orange pl-5">
-                <h3 className="text-xl font-semibold">{principle.title}</h3>
-                <p className="mt-2 leading-7 text-muted-foreground">{principle.content}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="site-section bg-muted/70">
-        <div className="site-container">
-          <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="site-eyebrow">Our work showcase</p>
-              <h2 className="mt-3 text-3xl font-semibold">Technology in action</h2>
-            </div>
-            <p className="max-w-2xl leading-7 text-muted-foreground">
-              A glimpse of the fields where our team applies practical technology and training solutions.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {showcaseImages.map((item) => (
-              <div className="site-card site-image-frame aspect-[4/3]" key={item.src}>
-                <img src={item.src} alt={item.alt} loading="lazy" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="site-section">
-        <div className="site-container">
-          <div className="site-section-heading">
-            <p className="site-eyebrow">The people behind the work</p>
-            <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Meet our team</h2>
-            <div className="site-rule" />
-          </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {teamMembers.map((member) => (
-              <article className="site-card p-6" key={member.name}>
-                <div className="flex size-16 items-center justify-center rounded-full bg-secondary text-xl font-semibold text-secondary-foreground" aria-hidden="true">
-                  {initials(member.name)}
-                </div>
-                <h3 className="mt-5 text-lg font-semibold">{member.name}</h3>
-                <p className="mt-1 text-sm font-semibold text-brand-green">{member.role}</p>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{member.bio}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-secondary py-12">
-        <div className="site-container flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="max-w-2xl text-2xl font-semibold">Ready to work with us? Get in touch today.</h2>
-          <Button asChild size="lg">
-            <Link to="/" hash="contact">Contact us <ArrowRight aria-hidden="true" /></Link>
-          </Button>
-        </div>
-      </section>
+      <AboutHero />
+      <MissionSection />
+      <PrinciplesSection />
+      <ShowcaseSection />
+      <TeamSection />
+      <CredentialsBand />
+      <AboutCta />
     </>
   );
 }

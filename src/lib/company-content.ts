@@ -1,5 +1,4 @@
 import { siteAssets } from "@/lib/site-assets";
-import roboticsTraining from "@/assets/robotics-training.jpg";
 
 export const heroSlides = [
   {
@@ -68,8 +67,14 @@ export const mottoMilestones = [
     description: "We shape ideas into efficient, scalable, flexible, and cost-effective solutions.",
   },
   { title: "Innovate", description: "We innovate with agility and emerging technology." },
-  { title: "Implement", description: "We implement solutions that are robust, reliable, and practical." },
-  { title: "Integrate", description: "We build solutions that are scalable and ready for what comes next." },
+  {
+    title: "Implement",
+    description: "We implement solutions that are robust, reliable, and practical.",
+  },
+  {
+    title: "Integrate",
+    description: "We build solutions that are scalable and ready for what comes next.",
+  },
 ];
 
 export const trainingHighlights = [
@@ -97,7 +102,7 @@ export const trainingHighlights = [
     subtitle: "Intelligent machines in motion",
     description:
       "Explore how robots combine sensors, control systems, and automation to perform practical tasks across industries.",
-    image: roboticsTraining,
+    image: siteAssets.roboticsTraining,
     imageAlt: "Robotic arm and autonomous robot in an engineering lab",
   },
 ];

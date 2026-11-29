@@ -10,7 +10,7 @@ const organizationSchema = {
   name: "KanProkagno Innovation",
   legalName: "KanProkagno Innovation Private Limited",
   url: "https://prokagno.co.in",
-  logo: "https://prokagno.co.in/logo.png",
+  logo: "https://prokagno.co.in/brand/kanprokagno-mark.svg",
   foundingDate: "2023",
   contactPoint: {
     "@type": "ContactPoint",
@@ -28,12 +28,15 @@ export function SiteShell() {
   return (
     <>
       <SiteHeader />
-      <main id="main">
+      <main id="main" className="site-main">
         <Outlet />
       </main>
       <SiteFooter />
       <Toaster position="bottom-center" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
     </>
   );
 }

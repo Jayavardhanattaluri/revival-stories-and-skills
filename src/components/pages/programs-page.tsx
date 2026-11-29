@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, BookOpen, Clock3, UsersRound } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
+import { SmartImage } from "@/components/editorial/smart-image";
 import { Button } from "@/components/ui/button";
 import { courseProgramsQueryOptions } from "@/lib/content.queries";
 import { trainingHighlights } from "@/lib/company-content";
@@ -21,7 +22,12 @@ function DatabaseProgramCard({ program, mode }: { program: CourseProgram; mode: 
   return (
     <article className="site-card flex flex-col">
       <div className="site-image-frame h-56">
-        <img src={program.image ?? siteAssets.iotTraining} alt={program.title} loading="lazy" />
+        <SmartImage
+          src={program.image ?? siteAssets.iotTraining}
+          alt={program.title}
+          fallbackLabel={program.title}
+          loading="lazy"
+        />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">

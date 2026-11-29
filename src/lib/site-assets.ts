@@ -1,21 +1,23 @@
-import logo from "@/assets/migrated/company-logo.png.asset.json";
-import conceptService from "@/assets/migrated/concept-service.jpg.asset.json";
-import designService from "@/assets/migrated/design-service.jpg.asset.json";
-import droneHero from "@/assets/migrated/drone-hero.jpg.asset.json";
-import droneTraining from "@/assets/migrated/drone-training.jpg.asset.json";
-import iotHero from "@/assets/migrated/iot-hero.jpg.asset.json";
-import iotTraining from "@/assets/migrated/iot-training.jpg.asset.json";
-import learningService from "@/assets/migrated/learning-service.jpg.asset.json";
-import nearshoreService from "@/assets/migrated/nearshore-service.jpg.asset.json";
-
+/**
+ * Central image map.
+ *
+ * The original Lovable-hosted assets (`/__l5e/assets-v1/...`) are no longer
+ * served, so every entry points at a local, versioned asset in `public/`.
+ * Keep the keys stable — pages and content modules import from here.
+ */
 export const siteAssets = {
-  logo: logo.url,
-  droneHero: droneHero.url,
-  iotHero: iotHero.url,
-  conceptService: conceptService.url,
-  nearshoreService: nearshoreService.url,
-  learningService: learningService.url,
-  designService: designService.url,
-  droneTraining: droneTraining.url,
-  iotTraining: iotTraining.url,
-};
+  logo: "/brand/kanprokagno-mark.svg",
+  logoMark: "/brand/kanprokagno-mark.svg",
+  iotHero: "/images/iot-hero.jpg",
+  droneHero: "/images/drone-hero.jpg",
+  conceptService: "/images/concept-service.jpg",
+  nearshoreService: "/images/nearshore-service.jpg",
+  learningService: "/images/learning-service.jpg",
+  designService: "/images/design-service.jpg",
+  iotTraining: "/images/iot-training.jpg",
+  droneTraining: "/images/drone-training.jpg",
+  roboticsTraining: "/images/robotics-training.jpg",
+  cyberTraining: "/images/cyber-training.jpg",
+  developmentTraining: "/images/development-training.jpg",
+  team: "/images/team.jpg",
+} as const;

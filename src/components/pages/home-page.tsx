@@ -1,9 +1,16 @@
-import { useEffect, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, Lightbulb, ShieldCheck } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Lightbulb } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { ContactSection } from "@/components/contact-section";
+import { GlassPanel } from "@/components/editorial/glass-panel";
+import { Marquee } from "@/components/editorial/marquee";
+import { MediaFrame } from "@/components/editorial/media-frame";
+import { Reveal } from "@/components/editorial/reveal";
+import { SectionHeader } from "@/components/editorial/section-header";
+import { SmartImage } from "@/components/editorial/smart-image";
+import { Button } from "@/components/ui/button";
+import { siteAssets } from "@/lib/site-assets";
 import {
   companyPrinciples,
   heroSlides,
@@ -12,16 +19,30 @@ import {
   strategyItems,
   trainingHighlights,
 } from "@/lib/company-content";
+import { cn } from "@/lib/utils";
 
-function HomeCarousel() {
+const capabilityMarquee = [
+  "Internet of Things",
+  "Drone Technology",
+  "Robotics",
+  "Applied AI",
+  "Data Science",
+  "Product Learning",
+  "Cyber Security",
+  "Enterprise Delivery",
+];
+
+function HomeHero() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeSlide = heroSlides[activeIndex];
+  const activeSlide = heroSlides[activeIndex] ?? heroSlides[0];
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % heroSlides.length);
-    }, 5000);
+    }, 6500);
+
     return () => window.clearInterval(timer);
   }, []);
 
@@ -32,56 +53,108 @@ function HomeCarousel() {
   }
 
   return (
-    <section className="site-hero" aria-label="KanProkagno Innovation capabilities">
-      <img
-        key={activeSlide.image}
-        className="site-hero__image"
-        src={activeSlide.image}
-        alt={activeSlide.imageAlt}
-        fetchPriority="high"
-      />
-      <div className="site-hero__scrim" aria-hidden="true" />
-      <div className="site-hero__content">
-        <div className="site-hero__copy" aria-live="polite">
-          <p className="site-eyebrow text-primary-foreground">{activeSlide.label}</p>
-          <h1 className="site-hero__title">KanProkagno Innovation</h1>
-          <p className="mt-4 text-xl font-medium text-primary-foreground">
-            Skyward innovations, grounded in wellness.
+    <section className="home-hero" aria-label="KanProkagno Innovation capabilities">
+      <div className="site-container home-hero__inner">
+        <div className="home-hero__copy">
+          <p className="site-eyebrow">Technology · Training · Enterprise</p>
+          <h1 className="home-hero__title">
+            Engineering possibility into <em>everyday work.</em>
+          </h1>
+          <p className="home-hero__lead">
+            KanProkagno Innovation connects emerging technology, hands-on training, and enterprise
+            delivery — turning ambitious ideas into systems people can actually use.
           </p>
-          <p className="site-hero__description">{activeSlide.description}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+
+          <div className="home-hero__actions">
             <Button asChild size="lg">
               <Link to="/" hash="services">
-                Explore our services <ArrowRight aria-hidden="true" />
+                Explore our services
+                <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-foreground">
-              <Link to="/" hash="contact">Talk to our team</Link>
+            <Button asChild variant="outline" size="lg">
+              <Link to="/" hash="contact">
+                Talk to our team
+              </Link>
             </Button>
           </div>
-        </div>
-      </div>
 
-      <div className="site-hero__controls" aria-label="Hero image controls">
-        <Button variant="outline" size="icon" aria-label="Previous slide" onClick={() => moveSlide(-1)}>
-          <ArrowLeft aria-hidden="true" />
-        </Button>
-        {heroSlides.map((slide, index) => (
-          <Button
-            key={slide.label}
-            variant={activeIndex === index ? "default" : "outline"}
-            size="icon"
-            className="site-hero__dot"
-            aria-label={`Show ${slide.label} slide`}
-            aria-pressed={activeIndex === index}
-            onClick={() => setActiveIndex(index)}
-          >
-            <span className="sr-only">{slide.label}</span>
-          </Button>
-        ))}
-        <Button variant="outline" size="icon" aria-label="Next slide" onClick={() => moveSlide(1)}>
-          <ArrowRight aria-hidden="true" />
-        </Button>
+          <dl className="home-hero__meta">
+            <div>
+              <dt>Based in</dt>
+              <dd>Mangalagiri, Andhra Pradesh</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Agri-tech · Health · Energy · Education</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="home-hero__media">
+          <div className="home-hero__frame">
+            <SmartImage
+              key={activeSlide.image}
+              className="home-hero__image"
+              src={activeSlide.image}
+              alt={activeSlide.imageAlt}
+              fallbackLabel={activeSlide.label}
+              fetchPriority="high"
+              decoding="async"
+            />
+            <div className="home-hero__frame-grain" aria-hidden="true" />
+          </div>
+
+          <GlassPanel className="home-hero__glass" aria-live="polite">
+            <div className="home-hero__glass-top">
+              <span className="site-eyebrow">
+                Capability {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {String(heroSlides.length).padStart(2, "0")}
+              </span>
+              <span className="home-hero__glass-label">{activeSlide.label}</span>
+            </div>
+            <h2 className="home-hero__glass-title">{activeSlide.title}</h2>
+            <p className="home-hero__glass-copy">{activeSlide.description}</p>
+
+            <div className="home-hero__controls">
+              <div className="home-hero__arrows">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  aria-label="Previous capability"
+                  onClick={() => moveSlide(-1)}
+                >
+                  <ArrowLeft aria-hidden="true" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  aria-label="Next capability"
+                  onClick={() => moveSlide(1)}
+                >
+                  <ArrowRight aria-hidden="true" />
+                </Button>
+              </div>
+              <div className="home-hero__dots" aria-label="Capability slides">
+                {heroSlides.map((slide, index) => (
+                  <button
+                    key={slide.label}
+                    type="button"
+                    className="home-hero__dot"
+                    data-active={index === activeIndex}
+                    aria-label={`Show ${slide.label}`}
+                    aria-pressed={index === activeIndex}
+                    onClick={() => setActiveIndex(index)}
+                  >
+                    <span aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </GlassPanel>
+        </div>
       </div>
     </section>
   );
@@ -90,32 +163,71 @@ function HomeCarousel() {
 function AboutPreview() {
   return (
     <section className="site-section" id="about">
-      <div className="site-container">
-        <div className="site-section-heading">
-          <p className="site-eyebrow">KanProkagno Innovation Private Limited</p>
-          <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">A dynamic and rapidly emerging force</h2>
-          <div className="site-rule" />
-          <p className="mt-6 leading-7 text-muted-foreground">
-            KanProkagno Innovation nurtures enterprise by reinventing technology across Agri-tech,
-            Healthcare, Green Energy, and Education—with services delivered through agility.
-          </p>
-        </div>
+      <div className="site-container about-split">
+        <Reveal className="about-split__aside">
+          <SectionHeader
+            eyebrow="About KanProkagno"
+            title={
+              <>
+                A young company built to make technology <em>useful.</em>
+              </>
+            }
+            description="We nurture enterprise by reinventing technology across Agri-tech, Healthcare, Green Energy, and Education — delivered with agility and a bias for practical outcomes."
+          />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {companyPrinciples.map((item) => (
-            <article key={item.title} className="site-card p-6">
-              <div className="flex size-11 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
-                <Lightbulb size={20} aria-hidden="true" />
-              </div>
-              <h3 className="mt-5 text-lg font-semibold">{item.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.content}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-8 text-center">
+          <dl className="about-split__stats">
+            <div>
+              <dt>Founded</dt>
+              <dd>2023</dd>
+            </div>
+            <div>
+              <dt>Approach</dt>
+              <dd>Open-ended solutions</dd>
+            </div>
+            <div>
+              <dt>Delivery</dt>
+              <dd>Enterprise + learning</dd>
+            </div>
+          </dl>
+
           <Button asChild variant="outline">
-            <Link to="/about">Learn more about us <ArrowRight aria-hidden="true" /></Link>
+            <Link to="/about">
+              More about us
+              <ArrowRight aria-hidden="true" />
+            </Link>
           </Button>
+        </Reveal>
+
+        <div className="about-split__body">
+          <div className="about-principles">
+            {companyPrinciples.map((item, index) => (
+              <Reveal key={item.title} delay={index * 70}>
+                <article className="about-principle">
+                  <span className="about-principle__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="about-principle__icon" aria-hidden="true">
+                    <Lightbulb size={17} />
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.content}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={120} className="about-split__media">
+            <MediaFrame
+              src={siteAssets.team}
+              alt="The KanProkagno team collaborating on a technology project"
+              aspect="16 / 9"
+              fallbackLabel="Our team"
+            />
+            <div className="about-split__caption">
+              <span>In practice</span>
+              <p>Small, senior teams working close to the problem — and to each other.</p>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -123,27 +235,108 @@ function AboutPreview() {
 }
 
 function MottoSection() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = timelineRef.current;
+    if (!node) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      node.style.setProperty("--timeline-progress", "1");
+      return;
+    }
+
+    let frame = 0;
+
+    const update = () => {
+      const rect = node.getBoundingClientRect();
+      const viewport = window.innerHeight || 1;
+      const travelled = viewport * 0.85 - rect.top;
+      const span = rect.height + viewport * 0.55;
+      const progress = Math.min(1, Math.max(0, travelled / span));
+      node.style.setProperty("--timeline-progress", progress.toFixed(3));
+    };
+
+    const onScroll = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
-    <section className="site-section bg-muted/70" id="moto">
+    <section className="site-section motto-section" id="moto">
       <div className="site-container">
-        <div className="site-section-heading">
-          <p className="site-eyebrow">Our motto</p>
-          <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Ideas, brought to life</h2>
-          <div className="site-rule" />
-          <p className="mt-5 leading-7 text-muted-foreground">
-            We bring solutions that are efficient, scalable, flexible, feasible, and cost-effective.
-            We transform ideas into reality.
+        <div className="motto-section__head">
+          <SectionHeader
+            eyebrow="Our motto"
+            title={
+              <>
+                Ideas, brought to <em>life.</em>
+              </>
+            }
+            description="We bring solutions that are efficient, scalable, flexible, feasible, and cost-effective. Five moves take an idea from first spark to working system."
+          />
+          <p className="motto-section__note">Imagine → Ideate → Innovate → Implement → Integrate</p>
+        </div>
+
+        <div className="motto-timeline" ref={timelineRef}>
+          <div className="motto-timeline__rail" aria-hidden="true">
+            <span className="motto-timeline__fill" />
+          </div>
+          <ol className="motto-timeline__list">
+            {mottoMilestones.map((milestone, index) => (
+              <li className="motto-step" key={milestone.title}>
+                <span className="motto-step__dot" aria-hidden="true" />
+                <span className="motto-step__index">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{milestone.title}</h3>
+                <p>{milestone.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StrategySection() {
+  return (
+    <section className="site-section strategy-section" id="strategy">
+      <div className="site-container strategy-split">
+        <div className="strategy-split__aside">
+          <SectionHeader
+            eyebrow="Our strategy"
+            title={
+              <>
+                Work with <em>emerging</em> technologies.
+              </>
+            }
+            description="We track technology and industry shifts, then apply them to real business needs — deliberately, and at the right moment."
+          />
+          <p className="strategy-split__note">
+            Eleven practice areas. One delivery philosophy: choose the smallest technology that
+            solves the whole problem.
           </p>
         </div>
 
-        <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
-          {mottoMilestones.map((milestone, index) => (
-            <li key={milestone.title} className="relative border-t-2 border-brand-green/30 pt-6">
-              <span className="absolute -top-3 left-0 flex size-6 items-center justify-center rounded-full bg-brand-green text-xs font-semibold text-accent-foreground">
-                {index + 1}
+        <ol className="strategy-index">
+          {strategyItems.map((item, index) => (
+            <li className="strategy-index__item" key={item}>
+              <span className="strategy-index__num" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="text-lg font-semibold">{milestone.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">{milestone.description}</p>
+              <span className="strategy-index__name">{item}</span>
+              <ArrowUpRight className="strategy-index__arrow" size={15} aria-hidden="true" />
             </li>
           ))}
         </ol>
@@ -152,61 +345,57 @@ function MottoSection() {
   );
 }
 
-function StrategySection() {
-  return (
-    <section className="site-section" id="strategy">
-      <div className="site-container">
-        <div className="site-section-heading">
-          <p className="site-eyebrow">Our strategy</p>
-          <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">
-            Work with emerging technologies
-          </h2>
-          <div className="site-rule" />
-          <p className="mt-5 leading-7 text-muted-foreground">
-            We leverage technology and industry trends to deliver solutions for evolving business needs.
-          </p>
-        </div>
-        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {strategyItems.map((item) => (
-            <div key={item} className="flex min-h-16 items-center gap-3 border-b border-border px-2 py-4">
-              <ShieldCheck className="shrink-0 text-brand-green" size={20} aria-hidden="true" />
-              <span className="font-medium">{item}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function TrainingSection() {
   return (
-    <section className="site-section bg-brand-green-soft/70" id="training">
+    <section className="site-section training-ink" id="training">
       <div className="site-container">
-        <div className="site-section-heading">
-          <p className="site-eyebrow">Our expertise</p>
-          <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Training &amp; development</h2>
-          <div className="site-rule" />
-          <p className="mt-5 leading-7 text-muted-foreground">
-            Equip yourself with practical, industry-relevant skills for the digital age.
-          </p>
+        <div className="training-ink__head">
+          <div>
+            <p className="site-eyebrow">Our expertise</p>
+            <h2 className="training-ink__title">
+              Training that ends with something <em>built.</em>
+            </h2>
+          </div>
+          <div className="training-ink__aside">
+            <p>
+              Practical, industry-relevant programs in the technologies reshaping work. Every track
+              is anchored in a real product outcome, not a slide deck.
+            </p>
+            <Button asChild variant="footer">
+              <Link to="/training">
+                Browse programs
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {trainingHighlights.map((item) => (
-            <article className="site-card flex flex-col" key={item.id}>
-              <div className="site-image-frame h-52">
-                <img src={item.image} alt={item.imageAlt} loading="lazy" width={1200} height={912} />
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <p className="site-eyebrow">{item.subtitle}</p>
-                <h3 className="mt-2 text-lg font-semibold">{item.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{item.description}</p>
-                <Button asChild variant="link" className="mt-4 justify-start px-0">
-                  <Link to="/training">Explore programs <ArrowRight aria-hidden="true" /></Link>
-                </Button>
-              </div>
-            </article>
+        <div className="training-ink__grid">
+          {trainingHighlights.map((item, index) => (
+            <Reveal key={item.id} delay={index * 90}>
+              <article className="training-card">
+                <div className="training-card__media">
+                  <SmartImage
+                    src={item.image}
+                    alt={item.imageAlt}
+                    loading="lazy"
+                    fallbackLabel={item.title}
+                  />
+                  <span className="training-card__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="training-card__body">
+                  <p className="training-card__subtitle">{item.subtitle}</p>
+                  <h3>{item.title}</h3>
+                  <p className="training-card__copy">{item.description}</p>
+                  <Link className="training-card__link" to="/training">
+                    Explore programs
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -216,29 +405,51 @@ function TrainingSection() {
 
 function ServicesSection() {
   return (
-    <section className="site-section" id="services">
+    <section className="site-section services-section" id="services">
       <div className="site-container">
-        <div className="site-section-heading">
-          <p className="site-eyebrow">What we offer</p>
-          <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Our services</h2>
-          <div className="site-rule" />
-          <p className="mt-5 leading-7 text-muted-foreground">
-            Innovative approaches that help businesses thrive in the digital age.
+        <div className="services-section__head">
+          <SectionHeader
+            eyebrow="What we offer"
+            title={
+              <>
+                Services for the whole <em>journey.</em>
+              </>
+            }
+            description="From first concept to live product, our services are designed to remove friction between an idea and its outcome."
+          />
+          <p className="services-section__note">
+            Four ways we work — often together, always around a concrete result.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {serviceItems.map((service) => (
-            <article key={service.title} className="site-card flex flex-col">
-              <div className="site-image-frame h-48">
-                <img src={service.image} alt={service.imageAlt} loading="lazy" />
+        <div className="services-list">
+          {serviceItems.map((service, index) => (
+            <article
+              className={cn("service-row", index % 2 === 1 && "service-row--reverse")}
+              key={service.title}
+            >
+              <div className="service-row__media">
+                <MediaFrame
+                  src={service.image}
+                  alt={service.imageAlt}
+                  aspect="7 / 5"
+                  fallbackLabel={service.title}
+                />
               </div>
-              <div className="flex flex-1 flex-col p-5">
-                <span className="text-2xl" aria-hidden="true">{service.icon}</span>
-                <h3 className="mt-3 text-lg font-semibold">{service.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{service.content}</p>
-                <Button asChild variant="link" className="mt-4 justify-start px-0">
-                  <Link to="/" hash="contact">Ask about this service <ArrowRight aria-hidden="true" /></Link>
+              <div className="service-row__body">
+                <div className="service-row__meta">
+                  <span className="service-row__index">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="service-row__icon" aria-hidden="true">
+                    {service.icon}
+                  </span>
+                </div>
+                <h3>{service.title}</h3>
+                <p>{service.content}</p>
+                <Button asChild variant="link" className="service-row__link">
+                  <Link to="/" hash="contact">
+                    Ask about this service
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
                 </Button>
               </div>
             </article>
@@ -249,26 +460,57 @@ function ServicesSection() {
   );
 }
 
+function CtaBand() {
+  return (
+    <section className="cta-band">
+      <div className="site-container">
+        <div className="cta-band__panel">
+          <SmartImage
+            className="cta-band__bg"
+            src={siteAssets.droneHero}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+          />
+          <div className="cta-band__scrim" aria-hidden="true" />
+          <GlassPanel className="cta-band__glass">
+            <p className="site-eyebrow">Let’s collaborate</p>
+            <h2>
+              Have an idea worth <em>building?</em>
+            </h2>
+            <p>
+              Tell us where you want to go. We’ll help you find the shortest, most durable path
+              there — with technology that earns its place.
+            </p>
+            <div className="cta-band__actions">
+              <Button asChild size="lg">
+                <Link to="/" hash="contact">
+                  Start a conversation
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link to="/products">See our products</Link>
+              </Button>
+            </div>
+          </GlassPanel>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function HomePage() {
   return (
     <>
-      <HomeCarousel />
+      <HomeHero />
+      <Marquee items={capabilityMarquee} />
       <AboutPreview />
       <MottoSection />
       <StrategySection />
       <TrainingSection />
       <ServicesSection />
-      <div className="bg-primary py-10 text-primary-foreground">
-        <div className="site-container flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-sm font-semibold uppercase">Let’s collaborate</p>
-            <h2 className="mt-2 text-2xl font-semibold">Ready to work with us?</h2>
-          </div>
-          <Button asChild variant="secondary" size="lg">
-            <Link to="/" hash="contact">Get in touch <ArrowDown aria-hidden="true" /></Link>
-          </Button>
-        </div>
-      </div>
+      <CtaBand />
       <ContactSection />
     </>
   );

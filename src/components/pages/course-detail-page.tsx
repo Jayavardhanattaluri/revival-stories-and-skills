@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, UsersRound } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
+import { SmartImage } from "@/components/editorial/smart-image";
 import { Button } from "@/components/ui/button";
 import { courseProgramQueryOptions } from "@/lib/content.queries";
 import { siteAssets } from "@/lib/site-assets";
@@ -50,7 +51,11 @@ export function CourseDetailPage({ sourceId, mode }: { sourceId: string; mode: P
         <aside>
           <div className="site-card">
             <div className="site-image-frame aspect-[4/3]">
-              <img src={program.image ?? siteAssets.iotTraining} alt={program.title} />
+              <SmartImage
+                src={program.image ?? siteAssets.iotTraining}
+                alt={program.title}
+                fallbackLabel={program.title}
+              />
             </div>
             <div className="p-6">
               <p className="site-eyebrow">{mode === "training" ? "Training program" : "Course details"}</p>

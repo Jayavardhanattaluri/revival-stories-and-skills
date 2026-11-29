@@ -1,5 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Linkedin, Twitter, MapPin, Phone, Mail } from "lucide-react";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Facebook,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Twitter,
+} from "lucide-react";
+
+import { BrandLockup } from "@/components/brand-lockup";
+import { Button } from "@/components/ui/button";
 
 const socialLinks = [
   { label: "Twitter", href: "https://twitter.com/kanprokagno", Icon: Twitter },
@@ -10,71 +22,125 @@ const socialLinks = [
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="site-container py-12">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <section>
-            <h2 className="site-footer__heading">KanProkagno Innovation</h2>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-primary-foreground/75">
-              Our mission is to provide quality products and services through innovation, integrity,
-              and practical technology solutions.
-            </p>
-          </section>
+      <div className="site-container site-footer__top">
+        <div className="site-footer__statement">
+          <Link to="/" aria-label="KanProkagno Innovation home">
+            <BrandLockup tone="light" size="lg" />
+          </Link>
+          <h2>
+            Technology with purpose.
+            <br />
+            <em>Skills with practice.</em>
+          </h2>
+          <p>
+            Our mission is to provide quality products and services through innovation, integrity,
+            and practical technology solutions.
+          </p>
+          <Button asChild variant="footer" className="mt-6">
+            <Link to="/" hash="contact">
+              Start a conversation
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
 
+        <div className="site-footer__grid">
           <section>
-            <h2 className="site-footer__heading">Quick links</h2>
-            <ul className="mt-4 space-y-3 text-sm text-primary-foreground/80">
-              <li><Link to="/about">About Us</Link></li>
-              <li><Link to="/products">Products</Link></li>
-              <li><Link to="/training">Training</Link></li>
-              <li><Link to="/blogs">Blog</Link></li>
-              <li><Link to="/" hash="contact">Contact Us</Link></li>
+            <h2 className="site-footer__heading">Explore</h2>
+            <ul className="site-footer__links">
+              <li>
+                <Link to="/about">About us</Link>
+              </li>
+              <li>
+                <Link to="/products">Products</Link>
+              </li>
+              <li>
+                <Link to="/" hash="services">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link to="/" hash="contact">
+                  Contact us
+                </Link>
+              </li>
             </ul>
           </section>
 
           <section>
-            <h2 className="site-footer__heading">Follow us</h2>
-            <div className="mt-4 flex gap-3">
+            <h2 className="site-footer__heading">Learn</h2>
+            <ul className="site-footer__links">
+              <li>
+                <Link to="/training">Training programs</Link>
+              </li>
+              <li>
+                <Link to="/courses">Courses</Link>
+              </li>
+              <li>
+                <Link to="/blogs">Blog</Link>
+              </li>
+              <li>
+                <Link to="/" hash="training">
+                  R&amp;D
+                </Link>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="site-footer__heading">Contact</h2>
+            <ul className="site-footer__contact">
+              <li>
+                <Mail size={15} aria-hidden="true" />
+                <div>
+                  <a href="mailto:info@prokagno.co.in">info@prokagno.co.in</a>
+                  <br />
+                  <a href="mailto:kanprokagno@gmail.com">kanprokagno@gmail.com</a>
+                </div>
+              </li>
+              <li>
+                <Phone size={15} aria-hidden="true" />
+                <a href="tel:+918985930500">+91 89859 30500</a>
+              </li>
+              <li>
+                <MapPin size={15} aria-hidden="true" />
+                <span>17-2-40, Chinakakani, Mangalagiri, Guntur, Andhra Pradesh 522503</span>
+              </li>
+            </ul>
+
+            <h2 className="site-footer__heading mt-7">Follow</h2>
+            <div className="site-footer__socials">
               {socialLinks.map(({ label, href, Icon }) => (
                 <a
                   key={label}
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-primary-foreground/25"
+                  className="site-social-link"
                   href={href}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
                 >
-                  <Icon aria-hidden="true" size={18} />
+                  <Icon aria-hidden="true" size={17} />
                 </a>
               ))}
             </div>
           </section>
-
-          <section>
-            <h2 className="site-footer__heading">Contact</h2>
-            <ul className="mt-4 space-y-3 text-sm text-primary-foreground/80">
-              <li className="flex items-start gap-2">
-                <Mail className="mt-0.5 shrink-0" size={16} aria-hidden="true" />
-                <a href="mailto:info@prokagno.co.in">info@prokagno.co.in</a>
-              </li>
-              <li className="flex items-start gap-2">
-                <Phone className="mt-0.5 shrink-0" size={16} aria-hidden="true" />
-                <a href="tel:+918985930500">+91 89859 30500</a>
-              </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 shrink-0" size={16} aria-hidden="true" />
-                <span>17-2-40, Chinakakani, Mangalagiri, Guntur, Andhra Pradesh 522503</span>
-              </li>
-            </ul>
-          </section>
         </div>
+      </div>
 
-        <div className="mt-10 border-t border-primary-foreground/20 pt-6 text-xs text-primary-foreground/65">
-          <p>GSTIN: 37AAKCK9945K1ZO · DPIIT: DIPP169455 · MSME: UDYAM-AP-10-0065264</p>
-          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} KanProkagno Innovation Private Limited. All rights reserved.</p>
-            <p>Designed by KanProkagno Innovation Private Limited Team.</p>
-          </div>
+      <div className="site-container site-footer__bottom">
+        <div>
+          <p className="site-footer__cert">
+            GSTIN: 37AAKCK9945K1ZO · DPIIT: DIPP169455 · MSME: UDYAM-AP-10-0065264
+          </p>
+          <p className="mt-2">
+            © {new Date().getFullYear()} KanProkagno Innovation Private Limited. All rights
+            reserved.
+          </p>
         </div>
+        <a className="site-footer__back" href="#main">
+          Back to top
+          <ArrowUp size={13} aria-hidden="true" />
+        </a>
       </div>
     </footer>
   );
