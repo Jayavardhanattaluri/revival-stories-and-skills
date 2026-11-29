@@ -21,7 +21,6 @@ const values = [
 ];
 
 const showcaseImages = [
-  { src: siteAssets.security, alt: "Digital security shield representing cybersecurity work" },
   { src: siteAssets.iotHero, alt: "Connected devices representing Internet of Things solutions" },
   { src: siteAssets.droneHero, alt: "Drone technology used for aerial work" },
   { src: siteAssets.learningService, alt: "Digital learning and product-based training" },
@@ -97,7 +96,7 @@ export function AboutPage() {
               A glimpse of the fields where our team applies practical technology and training solutions.
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {showcaseImages.map((item) => (
               <div className="site-card site-image-frame aspect-[4/3]" key={item.src}>
                 <img src={item.src} alt={item.alt} loading="lazy" />

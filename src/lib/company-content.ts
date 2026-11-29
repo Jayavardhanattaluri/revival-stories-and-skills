@@ -1,14 +1,7 @@
 import { siteAssets } from "@/lib/site-assets";
+import roboticsTraining from "@/assets/robotics-training.jpg";
 
 export const heroSlides = [
-  {
-    label: "Security",
-    title: "Protect what matters. Build with confidence.",
-    description:
-      "KanProkagno Innovation offers security solutions that safeguard businesses through cybersecurity, secure data management, and industrial IoT integration.",
-    image: siteAssets.security,
-    imageAlt: "Digital security shield surrounded by connected circuit lines",
-  },
   {
     label: "Internet of Things",
     title: "Connected systems. Better decisions.",
@@ -58,7 +51,6 @@ export const strategyItems = [
   "Artificial Intelligence & Machine Learning",
   "Blockchain",
   "Business Analytics",
-  "Cyber Security",
   "Data and Stream Analytics",
   "Data Science",
   "Deep Learning",
@@ -91,15 +83,6 @@ export const trainingHighlights = [
     imageAlt: "Internet of Things learning program",
   },
   {
-    id: "cybersecurity",
-    title: "CYBERSECURITY",
-    subtitle: "Protecting Digital Assets",
-    description:
-      "Learn how cybersecurity safeguards critical information, privacy, and data from evolving threats.",
-    image: siteAssets.cyberTraining,
-    imageAlt: "Cybersecurity learning program",
-  },
-  {
     id: "drones",
     title: "DRONES",
     subtitle: "Unmanned Aerial Innovations",
@@ -109,13 +92,13 @@ export const trainingHighlights = [
     imageAlt: "Drone technology learning program",
   },
   {
-    id: "full-stack",
-    title: "FULL-STACK DEVELOPMENT",
-    subtitle: "End-to-End Web Solutions",
+    id: "robotics",
+    title: "ROBOTICS",
+    subtitle: "Intelligent machines in motion",
     description:
-      "Understand the frontend and backend technologies behind modern, dynamic web applications.",
-    image: siteAssets.developmentTraining,
-    imageAlt: "Full-stack development learning program",
+      "Explore how robots combine sensors, control systems, and automation to perform practical tasks across industries.",
+    image: roboticsTraining,
+    imageAlt: "Robotic arm and autonomous robot in an engineering lab",
   },
 ];
 

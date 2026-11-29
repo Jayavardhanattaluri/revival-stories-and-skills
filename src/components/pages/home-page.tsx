@@ -192,11 +192,11 @@ function TrainingSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {trainingHighlights.map((item) => (
             <article className="site-card flex flex-col" key={item.id}>
               <div className="site-image-frame h-52">
-                <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                <img src={item.image} alt={item.imageAlt} loading="lazy" width={1200} height={912} />
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <p className="site-eyebrow">{item.subtitle}</p>
