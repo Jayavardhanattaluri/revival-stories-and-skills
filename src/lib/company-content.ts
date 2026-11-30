@@ -142,34 +142,6 @@ export const serviceItems = [
   },
 ];
 
-export const teamMembers = [
-  {
-    name: "Kalpana Ponnekanti",
-    role: "Founder",
-    bio: "Leads strategic planning and business development.",
-  },
-  {
-    name: "Dr. Krishna Prasad Ponnekenti",
-    role: "CEO",
-    bio: "Guides organizational leadership and business growth.",
-  },
-  {
-    name: "Renu Gunturu",
-    role: "Advisor",
-    bio: "Advises on market analysis and business optimization.",
-  },
-  {
-    name: "Attaluri Saida Rao",
-    role: "Advisor",
-    bio: "Provides guidance on operational excellence.",
-  },
-  {
-    name: "V Durgeshwar Rao",
-    role: "Developer",
-    bio: "Builds software and technical solutions.",
-  },
-];
-
 export const productCategories = ["All", "Electronics", "Fashion", "Home", "Sports"] as const;
 
 export const productCatalog = Array.from({ length: 25 }, (_, index) => ({

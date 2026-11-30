@@ -16,7 +16,7 @@ import { MediaFrame } from "@/components/editorial/media-frame";
 import { Reveal } from "@/components/editorial/reveal";
 import { SectionHeader } from "@/components/editorial/section-header";
 import { Button } from "@/components/ui/button";
-import { companyPrinciples, teamMembers } from "@/lib/company-content";
+import { companyPrinciples } from "@/lib/company-content";
 import { siteAssets } from "@/lib/site-assets";
 
 const values = [
@@ -72,14 +72,6 @@ const credentials = [
   { label: "MSME", value: "UDYAM-AP-10-0065264" },
   { label: "Based in", value: "Mangalagiri, Andhra Pradesh" },
 ];
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0] ?? "")
-    .join("")
-    .slice(0, 2);
-}
 
 function AboutHero() {
   return (
@@ -262,46 +254,6 @@ function ShowcaseSection() {
   );
 }
 
-function TeamSection() {
-  return (
-    <section className="site-section team-section" id="team">
-      <div className="site-container">
-        <div className="team-section__head">
-          <SectionHeader
-            eyebrow="The people behind the work"
-            title={
-              <>
-                A small, senior <em>team.</em>
-              </>
-            }
-            description="Strategy, delivery, and development sit close together — which keeps decisions fast and the work honest."
-          />
-          <p className="team-section__note">Five people. One shared standard.</p>
-        </div>
-
-        <div className="team-list">
-          {teamMembers.map((member, index) => (
-            <Reveal key={member.name} delay={index * 60}>
-              <article className="team-member">
-                <div className="team-member__initials" aria-hidden="true">
-                  {initials(member.name)}
-                </div>
-                <div className="team-member__body">
-                  <div className="team-member__top">
-                    <h3>{member.name}</h3>
-                    <span>{member.role}</span>
-                  </div>
-                  <p>{member.bio}</p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function CredentialsBand() {
   return (
     <section className="credentials-band" aria-label="Registrations and credentials">
@@ -359,7 +311,6 @@ export function AboutPage() {
       <MissionSection />
       <PrinciplesSection />
       <ShowcaseSection />
-      <TeamSection />
       <CredentialsBand />
       <AboutCta />
     </>

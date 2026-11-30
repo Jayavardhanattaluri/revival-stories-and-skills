@@ -2740,87 +2740,6 @@
     color: var(--clay-deep);
   }
 
-  /* Team ------------------------------------------------------------ */
-
-  .team-section__head {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .team-section__note {
-    color: var(--muted-foreground);
-    font-family: var(--font-mono-family);
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .team-list {
-    display: grid;
-    margin-top: clamp(2rem, 4vw, 3rem);
-    border-top: 1px solid var(--line);
-  }
-
-  .team-member {
-    display: flex;
-    height: 100%;
-    gap: 1rem;
-    padding-block: 1.35rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .team-member__initials {
-    display: flex;
-    width: 2.6rem;
-    height: 2.6rem;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--clay-deep);
-    font-family: var(--font-mono-family);
-    font-size: 0.6875rem;
-    letter-spacing: 0.06em;
-  }
-
-  .team-member__body {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .team-member__top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 1rem;
-  }
-
-  .team-member__top h3 {
-    font-family: var(--font-display-family);
-    font-size: 1.2rem;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
-
-  .team-member__top span {
-    color: var(--clay-deep);
-    font-family: var(--font-mono-family);
-    font-size: 0.5625rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .team-member__body p {
-    margin-top: 0.4rem;
-    color: var(--muted-foreground);
-    font-size: 0.8125rem;
-    line-height: 1.65;
-  }
-
   /* Credentials ----------------------------------------------------- */
 
   .credentials-band {
@@ -2928,11 +2847,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .team-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 3rem;
-  }
-
   .credentials-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2971,18 +2885,6 @@
 
   .showcase-item:nth-child(3) {
     margin-top: 1.25rem;
-  }
-
-  .team-section__head {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 3rem;
-  }
-
-  .team-section__note {
-    padding-bottom: 0.35rem;
-    text-align: right;
   }
 
   .credentials-grid {
