@@ -7,12 +7,12 @@ export const Route = createFileRoute("/blogs/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(blogPostsQueryOptions),
   head: () => ({
     meta: [
-      { title: "Blog | KanProkagno Innovation" },
+      { title: "Blog | KanProkaGno Innovation" },
       {
         name: "description",
-        content: "Read technology insights, company news, and practical knowledge from the KanProkagno team.",
+        content: "Read technology insights, company news, and practical knowledge from the KanProkaGno team.",
       },
-      { property: "og:title", content: "Blog | KanProkagno Innovation" },
+      { property: "og:title", content: "Blog | KanProkaGno Innovation" },
       {
         property: "og:description",
         content: "Technology insights, company news, and practical knowledge from our team.",

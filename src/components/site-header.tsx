@@ -19,6 +19,7 @@ const primaryLinks = [
   { label: "Products", to: "/products" },
   { label: "Training", to: "/training" },
   { label: "Blog", to: "/blogs" },
+  { label: "Careers", to: "/careers" },
 ] as const;
 
 const exploreLinks = [
@@ -87,7 +88,7 @@ export function SiteHeader() {
       </div>
 
       <div className="site-container site-header__inner">
-        <Link className="site-brand" to="/" aria-label="KanProkagno Innovation home">
+        <Link className="site-brand" to="/" aria-label="KanProkaGno Innovation home">
           <BrandLockup />
         </Link>
 
@@ -188,7 +189,7 @@ export function SiteHeader() {
                 </Link>
               </Button>
               <p className="site-mobile-menu__note">
-                KanProkagno Innovation Private Limited · Mangalagiri, Andhra Pradesh
+                KanProkaGno Innovation Private Limited · Mangalagiri, Andhra Pradesh
               </p>
             </div>
           </div>

@@ -24,7 +24,7 @@ export function BlogsPage() {
           <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">Our blog</h1>
           <div className="site-rule" />
           <p className="mt-5 leading-7 text-muted-foreground">
-            Insights, news, and knowledge from the KanProkagno team.
+            Insights, news, and knowledge from the KanProkaGno team.
           </p>
         </div>
 

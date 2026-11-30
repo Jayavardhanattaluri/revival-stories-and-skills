@@ -39,7 +39,7 @@ export const companyPrinciples = [
       "Leverage recent IT technologies and efficient delivery strategies to create value for every stakeholder.",
   },
   {
-    title: "KanProkagno",
+    title: "KanProkaGno",
     icon: "bolt",
     content:
       "An aggregator for enterprise services, harnessing emerging technology and collaboration to deliver better products.",

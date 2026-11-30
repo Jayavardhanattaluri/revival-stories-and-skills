@@ -11,8 +11,8 @@ export const Route = createFileRoute("/training/$id")({
   },
   head: ({ loaderData }) => {
     const program = loaderData?.data;
-    const title = program ? `${program.title} | Training | KanProkagno` : "Training Program | KanProkagno";
-    const description = program?.description ?? "Review a KanProkagno Innovation training program.";
+    const title = program ? `${program.title} | Training | KanProkaGno` : "Training Program | KanProkaGno";
+    const description = program?.description ?? "Review a KanProkaGno Innovation training program.";
     return {
       meta: [
         { title },

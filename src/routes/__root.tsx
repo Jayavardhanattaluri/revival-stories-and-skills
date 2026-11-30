@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "author", content: "KanProkagno Innovation Private Limited" },
+      { name: "author", content: "KanProkaGno Innovation Private Limited" },
       { name: "theme-color", content: "#f7f2e8" },
     ],
     links: [

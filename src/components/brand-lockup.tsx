@@ -26,7 +26,7 @@ export function BrandLockup({ className, tone = "default", size = "default" }: B
         decoding="async"
       />
       <span className="brand-lockup__type">
-        <span className="brand-lockup__name">KanProkagno</span>
+        <span className="brand-lockup__name">KanProkaGno</span>
         <span className="brand-lockup__descriptor">Innovation</span>
       </span>
     </span>

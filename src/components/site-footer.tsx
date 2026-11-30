@@ -24,7 +24,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-container site-footer__top">
         <div className="site-footer__statement">
-          <Link to="/" aria-label="KanProkagno Innovation home">
+          <Link to="/" aria-label="KanProkaGno Innovation home">
             <BrandLockup tone="light" size="lg" />
           </Link>
           <h2>
@@ -53,6 +53,9 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link to="/products">Products</Link>
+              </li>
+              <li>
+                <Link to="/careers">Careers</Link>
               </li>
               <li>
                 <Link to="/" hash="services">
@@ -133,7 +136,7 @@ export function SiteFooter() {
             GSTIN: 37AAKCK9945K1ZO · DPIIT: DIPP169455 · MSME: UDYAM-AP-10-0065264
           </p>
           <p className="mt-2">
-            © {new Date().getFullYear()} KanProkagno Innovation Private Limited. All rights
+            © {new Date().getFullYear()} KanProkaGno Innovation Private Limited. All rights
             reserved.
           </p>
         </div>

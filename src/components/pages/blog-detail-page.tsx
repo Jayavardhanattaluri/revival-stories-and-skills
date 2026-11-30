@@ -24,7 +24,7 @@ export function BlogDetailPage({ sourceId }: { sourceId: string }) {
     try {
       const url = window.location.href;
       if (typeof navigator.share === "function") {
-        await navigator.share({ title: post?.title ?? "KanProkagno article", url });
+        await navigator.share({ title: post?.title ?? "KanProkaGno article", url });
       } else if (navigator.clipboard) {
         await navigator.clipboard.writeText(url);
         toast.success("Article link copied.");
@@ -56,7 +56,7 @@ export function BlogDetailPage({ sourceId }: { sourceId: string }) {
         <ArrowLeft size={16} aria-hidden="true" /> Back to all articles
       </Link>
       <div className="mt-8">
-        <p className="site-eyebrow">KanProkagno insights</p>
+        <p className="site-eyebrow">KanProkaGno insights</p>
         <h1 className="mt-3 max-w-4xl text-3xl font-semibold leading-tight sm:text-4xl">{post.title}</h1>
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
           {post.author ? <span className="inline-flex items-center gap-2"><UserRound size={16} aria-hidden="true" />{post.author}</span> : null}

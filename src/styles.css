@@ -648,31 +648,61 @@
     transform: scale(1.02);
   }
 
-  .site-product-tile {
-    display: flex;
-    min-height: 15rem;
-    flex-direction: column;
-    justify-content: space-between;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-editorial);
-    background: var(--card);
-    padding: 1.1rem;
-    box-shadow: var(--elevation-soft);
-    transition:
-      transform 280ms var(--ease-out),
-      box-shadow 280ms var(--ease-out),
-      border-color 280ms ease;
-  }
-
-  .site-product-tile:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in oklab, var(--ink) 30%, var(--line));
-    box-shadow: var(--elevation-raised);
-  }
-
   .site-form-field {
     border-color: var(--border);
     background: var(--background);
+  }
+
+  /* Shared release / status board (shop, careers) ------------------- */
+
+  .site-board {
+    padding: clamp(1.35rem, 2.6vw, 1.9rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--card);
+    box-shadow: var(--elevation-soft);
+  }
+
+  .site-board dl {
+    display: grid;
+    margin-top: 1rem;
+  }
+
+  .site-board dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .site-board dt {
+    color: var(--muted-foreground);
+    font-family: var(--font-mono-family);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .site-board dd {
+    color: var(--ink);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: right;
+  }
+
+  .site-board__note {
+    margin-top: 0.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted-foreground);
+    font-family: var(--font-mono-family);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    line-height: 1.7;
+    text-transform: uppercase;
   }
 
   .site-map-frame {
@@ -2983,5 +3013,1126 @@
 
   .credentials-band__head > p:not(.site-eyebrow) {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Phase 5 — Shop / products                                           */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* Hero ------------------------------------------------------------ */
+
+  .shop-hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    padding-block: clamp(3rem, 6.5vw, 5.5rem) clamp(3.5rem, 7vw, 6rem);
+    background:
+      radial-gradient(
+        760px 520px at 94% -10%,
+        color-mix(in oklab, var(--clay) 10%, transparent),
+        transparent 66%
+      ),
+      radial-gradient(
+        600px 460px at 0% 110%,
+        color-mix(in oklab, var(--moss) 10%, transparent),
+        transparent 70%
+      ),
+      var(--background);
+  }
+
+  .shop-hero__inner {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .shop-hero__title {
+    max-width: 15ch;
+    margin-top: 1.1rem;
+    font-family: var(--font-display-family);
+    font-size: clamp(2.4rem, 5.2vw, 4.25rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .shop-hero__title em {
+    color: var(--clay-deep);
+    font-style: italic;
+  }
+
+  .shop-hero__lead {
+    max-width: 34rem;
+    margin-top: 1.4rem;
+    color: var(--muted-foreground);
+    font-size: clamp(1rem, 1.3vw, 1.0625rem);
+    line-height: 1.8;
+  }
+
+  .shop-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .shop-hero__aside {
+    position: relative;
+  }
+
+  /* Shared section head --------------------------------------------- */
+
+  .shop-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .shop-section-note {
+    max-width: 20rem;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono-family);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    line-height: 1.65;
+    text-transform: uppercase;
+  }
+
+  /* Upcoming hardware ----------------------------------------------- */
+
+  .shop-featured {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-deep);
+  }
+
+  .shop-featured__grid {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .shop-feature {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+  }
+
+  .shop-feature .site-media-frame {
+    border-radius: var(--radius-panel);
+    box-shadow: var(--elevation-soft);
+  }
+
+  .shop-feature__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: 1.1rem;
+  }
+
+  .shop-feature__meta {
+    color: var(--clay-deep);
+    font-family: var(--font-mono-family);
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .shop-feature h3 {
+    margin-top: 0.5rem;
+    font-family: var(--font-display-family);
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .shop-feature__body > p:not(.shop-feature__meta) {
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .shop-feature__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--clay-deep);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: color 200ms ease;
+  }
+
+  .shop-feature__link:hover {
+    color: var(--clay);
+  }
+
+  .shop-feature__link svg {
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .shop-feature__link:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  /* Catalog --------------------------------------------------------- */
+
+  .shop-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem 1rem;
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+    padding-block: 1.15rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .shop-search {
+    position: relative;
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .shop-search__icon {
+    position: absolute;
+    top: 50%;
+    left: 0.95rem;
+    z-index: 1;
+    transform: translateY(-50%);
+    color: var(--muted-foreground);
+    pointer-events: none;
+  }
+
+  .shop-search__input {
+    height: 2.75rem;
+    background: var(--card);
+  }
+
+  .shop-chips {
+    display: flex;
+    flex-wrap: wrap;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    gap: 0.4rem;
+  }
+
+  .shop-chip {
+    padding: 0.48rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono-family);
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease;
+  }
+
+  .shop-chip:hover {
+    border-color: color-mix(in oklab, var(--ink) 30%, var(--line));
+    color: var(--ink);
+  }
+
+  .shop-chip[data-active="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .shop-filter-button {
+    grid-row: 1;
+    grid-column: 2;
+    flex-shrink: 0;
+  }
+
+  .shop-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .shop-status p {
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  .shop-status strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .shop-grid {
+    display: grid;
+    gap: 2rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .shop-product {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .shop-product__visual {
+    position: relative;
+    display: flex;
+    aspect-ratio: 4 / 3;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background:
+      radial-gradient(
+        130% 120% at 12% 0%,
+        color-mix(in oklab, var(--sage) 80%, transparent),
+        transparent 62%
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 2rem,
+        color-mix(in oklab, var(--ink) 3.5%, transparent) 2rem calc(2rem + 1px)
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 2rem,
+        color-mix(in oklab, var(--ink) 3.5%, transparent) 2rem calc(2rem + 1px)
+      ),
+      linear-gradient(150deg, var(--card), var(--muted));
+    color: color-mix(in oklab, var(--moss) 76%, var(--ink));
+    transition:
+      transform 320ms var(--ease-out),
+      box-shadow 320ms ease,
+      border-color 320ms ease;
+  }
+
+  .shop-product__visual::before {
+    content: "";
+    position: absolute;
+    width: 6.75rem;
+    height: 6.75rem;
+    border: 1px solid color-mix(in oklab, var(--moss) 20%, transparent);
+    border-radius: 999px;
+  }
+
+  .shop-product__visual > svg {
+    position: relative;
+    z-index: 1;
+    transition: transform 420ms var(--ease-out);
+  }
+
+  .shop-product:hover .shop-product__visual {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--ink) 22%, var(--line));
+    box-shadow: var(--elevation-raised);
+  }
+
+  .shop-product:hover .shop-product__visual > svg {
+    transform: scale(1.06);
+  }
+
+  .shop-product__index {
+    position: absolute;
+    top: 0.9rem;
+    left: 1rem;
+    color: color-mix(in oklab, var(--ink) 45%, transparent);
+    font-family: var(--font-mono-family);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+  }
+
+  .shop-product__tag {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--clay-deep);
+    font-family: var(--font-mono-family);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .shop-product__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: 1rem;
+  }
+
+  .shop-product__category {
+    color: var(--muted-foreground);
+    font-family: var(--font-mono-family);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .shop-product h3 {
+    margin-top: 0.4rem;
+    font-family: var(--font-display-family);
+    font-size: 1.15rem;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .shop-product__footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .shop-product__price {
+    color: var(--ink);
+    font-family: var(--font-display-family);
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shop-product__note {
+    color: var(--muted-foreground);
+    font-family: var(--font-mono-family);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .shop-empty {
+    margin-top: 2rem;
+    padding-block: 4rem;
+    border-block: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .shop-empty p {
+    font-family: var(--font-display-family);
+    font-size: 1.5rem;
+  }
+
+  .shop-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+  }
+
+  /* Filter dialog --------------------------------------------------- */
+
+  .shop-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgb(10 9 7 / 55%);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .shop-filter-dialog {
+    width: min(100%, 30rem);
+    padding: clamp(1.35rem, 3vw, 2rem);
+    border-radius: var(--radius-panel);
+    background: var(--card);
+    box-shadow: var(--elevation-raised);
+  }
+
+  .shop-filter-dialog__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .shop-filter-dialog__head h2 {
+    margin-top: 0.4rem;
+    font-family: var(--font-display-family);
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .shop-filter-price {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .shop-filter-price > span:first-child {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  .shop-filter-price strong {
+    color: var(--ink);
+    font-family: var(--font-display-family);
+    font-size: 1.15rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shop-filter-price input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+    accent-color: var(--clay);
+  }
+
+  .shop-filter-price__scale {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono-family);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+  }
+
+  .shop-filter-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+  }
+
+  /* Process --------------------------------------------------------- */
+
+  .shop-steps {
+    border-top: 1px solid var(--line);
+    background: var(--paper-deep);
+  }
+
+  .shop-steps__grid {
+    display: grid;
+    gap: 1.75rem;
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shop-step {
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .shop-step__index {
+    color: var(--clay-deep);
+    font-family: var(--font-mono-family);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+  }
+
+  .shop-step h3 {
+    margin-top: 0.55rem;
+    font-family: var(--font-display-family);
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .shop-step p {
+    max-width: 28rem;
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  /* CTA ------------------------------------------------------------- */
+
+  .shop-cta {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgb(244 238 226 / 10%);
+    background:
+      radial-gradient(700px 420px at 100% 0%, rgb(185 78 42 / 20%), transparent 62%),
+      radial-gradient(560px 380px at 0% 100%, rgb(46 90 73 / 20%), transparent 65%), #17150f;
+    color: #f4eee2;
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .shop-cta__inner {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+  }
+
+  .shop-cta .site-eyebrow {
+    color: #e0906b;
+  }
+
+  .shop-cta h2 {
+    margin-top: 0.75rem;
+    color: #f4eee2;
+    font-family: var(--font-display-family);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  .shop-cta h2 em {
+    color: #e0906b;
+    font-style: italic;
+  }
+
+  .shop-cta__inner > div > p:not(.site-eyebrow) {
+    max-width: 32rem;
+    margin-top: 0.9rem;
+    color: rgb(244 238 226 / 66%);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  .shop-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+}
+
+@media (min-width: 375px) {
+  .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .shop-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .shop-search {
+    flex: 1 1 18rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .shop-featured__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .shop-featured__grid > .reveal:nth-child(2) {
+    margin-top: 2.25rem;
+    align-self: start;
+  }
+}
+
+@media (min-width: 900px) {
+  .shop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .shop-steps__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .shop-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .shop-hero__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .shop-section-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .shop-section-note {
+    padding-bottom: 0.35rem;
+    text-align: right;
+  }
+
+  .shop-featured__grid > .reveal:nth-child(2) {
+    margin-top: 3rem;
+  }
+
+  .shop-featured__grid > .reveal:nth-child(3) {
+    margin-top: 1.25rem;
+    align-self: start;
+  }
+
+  .shop-cta__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .shop-cta__actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-board dd {
+    text-align: left;
+  }
+
+  .shop-chip {
+    padding: 0.44rem 0.6rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .shop-dialog-backdrop {
+    align-items: end;
+    padding: 0.75rem;
+  }
+}
+/* ------------------------------------------------------------------ */
+/* Phase 6 — Careers                                                   */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* Hero ------------------------------------------------------------ */
+
+  .careers-hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    padding-block: clamp(3rem, 6.5vw, 5.5rem) clamp(3.5rem, 7vw, 6rem);
+    background:
+      radial-gradient(
+        760px 520px at 92% -12%,
+        color-mix(in oklab, var(--moss) 12%, transparent),
+        transparent 66%
+      ),
+      radial-gradient(
+        620px 460px at 0% 108%,
+        color-mix(in oklab, var(--clay) 10%, transparent),
+        transparent 70%
+      ),
+      var(--background);
+  }
+
+  .careers-hero__inner {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .careers-hero__title {
+    max-width: 14ch;
+    margin-top: 1.1rem;
+    font-family: var(--font-display-family);
+    font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 0.97;
+  }
+
+  .careers-hero__title em {
+    color: var(--clay-deep);
+    font-style: italic;
+  }
+
+  .careers-hero__lead {
+    max-width: 35rem;
+    margin-top: 1.4rem;
+    color: var(--muted-foreground);
+    font-size: clamp(1rem, 1.3vw, 1.0625rem);
+    line-height: 1.8;
+  }
+
+  .careers-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .careers-hero__media {
+    position: relative;
+  }
+
+  .careers-hero__media .site-media-frame {
+    border-radius: var(--radius-panel);
+    box-shadow: var(--elevation-soft);
+  }
+
+  .careers-hero__board {
+    margin-top: 1.25rem;
+  }
+
+  /* Culture --------------------------------------------------------- */
+
+  .careers-culture {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .careers-culture__head,
+  .careers-roles__head {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .careers-culture__note,
+  .careers-roles__note {
+    max-width: 21rem;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono-family);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    line-height: 1.65;
+    text-transform: uppercase;
+  }
+
+  .careers-culture__grid {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .careers-value {
+    height: 100%;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .careers-value__icon {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--clay-deep);
+  }
+
+  .careers-value h3 {
+    margin-top: 1rem;
+    font-family: var(--font-display-family);
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .careers-value p {
+    max-width: 26rem;
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  /* Role families --------------------------------------------------- */
+
+  .careers-roles {
+    background: var(--paper-deep);
+  }
+
+  .careers-role-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .careers-role {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    padding: clamp(1.35rem, 2.6vw, 1.9rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--card);
+    box-shadow: var(--elevation-soft);
+    transition:
+      transform 280ms var(--ease-out),
+      box-shadow 280ms var(--ease-out),
+      border-color 280ms ease;
+  }
+
+  .careers-role:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--ink) 26%, var(--line));
+    box-shadow: var(--elevation-raised);
+  }
+
+  .careers-role__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .careers-role__index {
+    color: var(--clay-deep);
+    font-family: var(--font-mono-family);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+  }
+
+  .careers-role__icon {
+    display: inline-flex;
+    width: 2.35rem;
+    height: 2.35rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--moss);
+  }
+
+  .careers-role h3 {
+    margin-top: 1.1rem;
+    font-family: var(--font-display-family);
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  .careers-role > p {
+    margin-top: 0.6rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .careers-role__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1.1rem 0 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .careers-role__skills li {
+    padding: 0.32rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono-family);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .careers-role__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+    color: var(--clay-deep);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: color 200ms ease;
+  }
+
+  .careers-role__link:hover {
+    color: var(--clay);
+  }
+
+  .careers-role__link svg {
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .careers-role__link:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  /* Hiring process -------------------------------------------------- */
+
+  .careers-process {
+    border-top: 1px solid var(--line);
+  }
+
+  .careers-process__grid {
+    display: grid;
+    gap: 1.75rem;
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .careers-step {
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .careers-step__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .careers-step__index {
+    color: var(--clay-deep);
+    font-family: var(--font-mono-family);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+  }
+
+  .careers-step__meta {
+    color: var(--muted-foreground);
+    font-family: var(--font-mono-family);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .careers-step h3 {
+    margin-top: 0.7rem;
+    font-family: var(--font-display-family);
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .careers-step p {
+    max-width: 27rem;
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  /* CTA ------------------------------------------------------------- */
+
+  .careers-cta {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgb(244 238 226 / 10%);
+    background:
+      radial-gradient(720px 420px at 100% 0%, rgb(46 90 73 / 24%), transparent 62%),
+      radial-gradient(560px 380px at 0% 100%, rgb(185 78 42 / 18%), transparent 65%), #17150f;
+    color: #f4eee2;
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .careers-cta__inner {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+  }
+
+  .careers-cta .site-eyebrow {
+    color: #9bc7b0;
+  }
+
+  .careers-cta h2 {
+    margin-top: 0.75rem;
+    color: #f4eee2;
+    font-family: var(--font-display-family);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  .careers-cta h2 em {
+    color: #e0906b;
+    font-style: italic;
+  }
+
+  .careers-cta__inner > div > p:not(.site-eyebrow) {
+    max-width: 33rem;
+    margin-top: 0.9rem;
+    color: rgb(244 238 226 / 66%);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  .careers-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .careers-culture__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .careers-role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .careers-hero__media {
+    padding-bottom: 2.5rem;
+  }
+
+  .careers-hero__board {
+    position: absolute;
+    right: -1rem;
+    bottom: -1rem;
+    width: min(20rem, 88%);
+    margin-top: 0;
+    box-shadow: var(--elevation-raised);
+  }
+
+  .careers-culture__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .careers-process__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .careers-hero__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .careers-culture__head,
+  .careers-roles__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .careers-culture__note,
+  .careers-roles__note {
+    padding-bottom: 0.35rem;
+    text-align: right;
+  }
+
+  .careers-cta__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .careers-cta__actions {
+    justify-content: flex-end;
   }
 }

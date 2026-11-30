@@ -7,8 +7,8 @@ import { SiteHeader } from "@/components/site-header";
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "KanProkagno Innovation",
-  legalName: "KanProkagno Innovation Private Limited",
+  name: "KanProkaGno Innovation",
+  legalName: "KanProkaGno Innovation Private Limited",
   url: "https://prokagno.co.in",
   logo: "https://prokagno.co.in/brand/kanprokagno-mark.svg",
   foundingDate: "2023",
