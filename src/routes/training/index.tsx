@@ -7,16 +7,20 @@ export const Route = createFileRoute("/training/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(courseProgramsQueryOptions),
   head: () => ({
     meta: [
-      { title: "Training Programs | KanProkaGno Innovation" },
+      { title: "Training Programs | KanProkaGno Innovation Private Limited" },
       {
         name: "description",
         content:
-          "Explore practical training programs from KanProkaGno Innovation, designed to build skills for the digital age.",
+          "Explore practical training programs from KanProkaGno Innovation Private Limited, designed to build skills for the digital age.",
       },
-      { property: "og:title", content: "Training Programs | KanProkaGno Innovation" },
+      {
+        property: "og:title",
+        content: "Training Programs | KanProkaGno Innovation Private Limited",
+      },
       {
         property: "og:description",
-        content: "Build practical skills through KanProkaGno Innovation training programs.",
+        content:
+          "Build practical skills through KanProkaGno Innovation Private Limited training programs.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

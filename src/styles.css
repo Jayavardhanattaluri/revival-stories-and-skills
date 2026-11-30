@@ -1225,12 +1225,13 @@
   }
 
   .brand-lockup__descriptor {
+    max-width: 14rem;
     color: var(--clay-deep);
     font-family: var(--font-mono-family);
     font-size: 0.5rem;
     font-weight: 500;
-    letter-spacing: 0.32em;
-    line-height: 1;
+    letter-spacing: 0.28em;
+    line-height: 1.35;
     text-transform: uppercase;
   }
 
@@ -4134,5 +4135,19 @@
 
   .careers-cta__actions {
     justify-content: flex-end;
+  }
+}
+
+/* Keep the full legal name lockup within narrow headers */
+@layer components {
+  @media (max-width: 480px) {
+    .brand-lockup__name {
+      font-size: 1rem;
+    }
+
+    .brand-lockup__descriptor {
+      font-size: 0.4375rem;
+      letter-spacing: 0.16em;
+    }
   }
 }

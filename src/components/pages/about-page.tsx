@@ -42,7 +42,7 @@ const principleIcons = {
   Vision: Eye,
   Mission: Target,
   Objective: TrendingUp,
-  KanProkaGno: Zap,
+  "KanProkaGno Innovation Private Limited": Zap,
 } as const;
 
 const showcaseImages = [
@@ -83,16 +83,17 @@ function initials(name: string) {
 
 function AboutHero() {
   return (
-    <section className="about-page-hero" aria-label="About KanProkaGno Innovation">
+    <section className="about-page-hero" aria-label="About KanProkaGno Innovation Private Limited">
       <div className="site-container about-page-hero__inner">
         <div className="about-page-hero__copy">
-          <p className="site-eyebrow">About KanProkaGno</p>
+          <p className="site-eyebrow">About KanProkaGno Innovation Private Limited</p>
           <h1 className="about-page-hero__title">
             A dynamic and rapidly emerging <em>force.</em>
           </h1>
           <p className="about-page-hero__lead">
-            Founded to innovate and transform, KanProkaGno brings technology, education, and
-            enterprise services together — with a bias for work that ships.
+            Founded to innovate and transform, KanProkaGno Innovation Private Limited brings
+            technology, education, and enterprise services together — with a bias for work that
+            ships.
           </p>
 
           <div className="about-page-hero__actions">
@@ -122,7 +123,7 @@ function AboutHero() {
         <div className="about-page-hero__media">
           <MediaFrame
             src={siteAssets.learningService}
-            alt="The KanProkaGno team collaborating around a shared table"
+            alt="The team at KanProkaGno Innovation Private Limited collaborating around a shared table"
             aspect="1 / 1.04"
             priority
             fallbackLabel="Our team"

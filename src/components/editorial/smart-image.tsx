@@ -34,7 +34,7 @@ export function SmartImage({
       >
         <span className="smart-image-fallback__mark" aria-hidden="true" />
         <span className="smart-image-fallback__label" aria-hidden="true">
-          {fallbackLabel ?? "KanProkaGno Innovation"}
+          {fallbackLabel ?? "KanProkaGno Innovation Private Limited"}
         </span>
       </div>
     );

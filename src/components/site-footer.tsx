@@ -24,7 +24,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-container site-footer__top">
         <div className="site-footer__statement">
-          <Link to="/" aria-label="KanProkaGno Innovation home">
+          <Link to="/" aria-label="KanProkaGno Innovation Private Limited home">
             <BrandLockup tone="light" size="lg" />
           </Link>
           <h2>

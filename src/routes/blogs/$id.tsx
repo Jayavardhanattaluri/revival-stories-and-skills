@@ -11,8 +11,11 @@ export const Route = createFileRoute("/blogs/$id")({
   },
   head: ({ loaderData }) => {
     const post = loaderData?.data;
-    const title = post ? `${post.title} | KanProkaGno Innovation` : "Article | KanProkaGno Innovation";
-    const description = post?.description ?? "Read an article from KanProkaGno Innovation.";
+    const title = post
+      ? `${post.title} | KanProkaGno Innovation Private Limited`
+      : "Article | KanProkaGno Innovation Private Limited";
+    const description =
+      post?.description ?? "Read an article from KanProkaGno Innovation Private Limited.";
     return {
       meta: [
         { title },

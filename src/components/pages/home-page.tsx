@@ -53,7 +53,7 @@ function HomeHero() {
   }
 
   return (
-    <section className="home-hero" aria-label="KanProkaGno Innovation capabilities">
+    <section className="home-hero" aria-label="KanProkaGno Innovation Private Limited capabilities">
       <div className="site-container home-hero__inner">
         <div className="home-hero__copy">
           <p className="site-eyebrow">Technology · Training · Enterprise</p>
@@ -61,8 +61,8 @@ function HomeHero() {
             Engineering possibility into <em>everyday work.</em>
           </h1>
           <p className="home-hero__lead">
-            KanProkaGno Innovation connects emerging technology, hands-on training, and enterprise
-            delivery — turning ambitious ideas into systems people can actually use.
+            KanProkaGno Innovation Private Limited connects emerging technology, hands-on training,
+            and enterprise delivery — turning ambitious ideas into systems people can actually use.
           </p>
 
           <div className="home-hero__actions">
@@ -166,7 +166,7 @@ function AboutPreview() {
       <div className="site-container about-split">
         <Reveal className="about-split__aside">
           <SectionHeader
-            eyebrow="About KanProkaGno"
+            eyebrow="About KanProkaGno Innovation Private Limited"
             title={
               <>
                 A young company built to make technology <em>useful.</em>
@@ -219,7 +219,7 @@ function AboutPreview() {
           <Reveal delay={120} className="about-split__media">
             <MediaFrame
               src={siteAssets.team}
-              alt="The KanProkaGno team collaborating on a technology project"
+              alt="The team at KanProkaGno Innovation Private Limited collaborating on a technology project"
               aspect="16 / 9"
               fallbackLabel="Our team"
             />

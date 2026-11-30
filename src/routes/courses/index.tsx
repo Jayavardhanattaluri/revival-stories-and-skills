@@ -7,12 +7,13 @@ export const Route = createFileRoute("/courses/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(courseProgramsQueryOptions),
   head: () => ({
     meta: [
-      { title: "Courses | KanProkaGno Innovation" },
+      { title: "Courses | KanProkaGno Innovation Private Limited" },
       {
         name: "description",
-        content: "Browse technology courses and practical learning programs from KanProkaGno Innovation.",
+        content:
+          "Browse technology courses and practical learning programs from KanProkaGno Innovation Private Limited.",
       },
-      { property: "og:title", content: "Courses | KanProkaGno Innovation" },
+      { property: "og:title", content: "Courses | KanProkaGno Innovation Private Limited" },
       {
         property: "og:description",
         content: "Explore technology courses and practical learning programs.",

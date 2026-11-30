@@ -5,13 +5,13 @@ import { CareersPage } from "@/components/pages/careers-page";
 export const Route = createFileRoute("/careers")({
   head: () => ({
     meta: [
-      { title: "Careers | KanProkaGno Innovation" },
+      { title: "Careers | KanProkaGno Innovation Private Limited" },
       {
         name: "description",
         content:
-          "Build products, hardware, and training with KanProkaGno Innovation. Explore role families, how we hire, and how to introduce yourself.",
+          "Build products, hardware, and training with KanProkaGno Innovation Private Limited. Explore role families, how we hire, and how to introduce yourself.",
       },
-      { property: "og:title", content: "Careers | KanProkaGno Innovation" },
+      { property: "og:title", content: "Careers | KanProkaGno Innovation Private Limited" },
       {
         property: "og:description",
         content:

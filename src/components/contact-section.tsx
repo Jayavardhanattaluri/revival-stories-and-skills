@@ -104,7 +104,7 @@ export function ContactSection() {
             <div className="contact-split__map">
               <iframe
                 className="site-map-frame"
-                title="Map to KanProkaGno Innovation in Mangalagiri"
+                title="Map to KanProkaGno Innovation Private Limited in Mangalagiri"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 src="https://maps.google.com/maps?q=17-2-40%2C%20Chinakakani%2C%20Mangalagiri%2C%20Guntur%2C%20Andhra%20Pradesh%20522503&output=embed"

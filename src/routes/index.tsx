@@ -5,13 +5,16 @@ import { HomePage } from "@/components/pages/home-page";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "KanProkaGno Innovation | Technology & Training" },
+      { title: "KanProkaGno Innovation Private Limited | Technology & Training" },
       {
         name: "description",
         content:
-          "KanProkaGno Innovation delivers technology solutions, business services, and practical training across emerging industries.",
+          "KanProkaGno Innovation Private Limited delivers technology solutions, business services, and practical training across emerging industries.",
       },
-      { property: "og:title", content: "KanProkaGno Innovation | Technology & Training" },
+      {
+        property: "og:title",
+        content: "KanProkaGno Innovation Private Limited | Technology & Training",
+      },
       {
         property: "og:description",
         content:

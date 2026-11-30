@@ -88,7 +88,7 @@ export const Route = createFileRoute("/api/contact")({
             transporter.sendMail({
               from: emailId,
               to: parsed.data.email,
-              subject: "Thank you for contacting KanProkaGno Innovation",
+              subject: "Thank you for contacting KanProkaGno Innovation Private Limited",
               text: `Hello ${parsed.data.name},\n\nWe have received your message and will get back to you as soon as possible.\n\nYour message:\n${parsed.data.message}`,
               html: `<h2>Thank you for contacting us</h2><p>Hello ${safeName},</p><p>We have received your message and will get back to you as soon as possible.</p><p><strong>Your message:</strong></p><p>${safeMessage}</p>`,
             }),

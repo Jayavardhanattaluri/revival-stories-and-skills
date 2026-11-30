@@ -110,7 +110,10 @@ const hiringSteps = [
 
 function CareersHero() {
   return (
-    <section className="careers-hero" aria-label="Careers at KanProkaGno Innovation">
+    <section
+      className="careers-hero"
+      aria-label="Careers at KanProkaGno Innovation Private Limited"
+    >
       <div className="site-container careers-hero__inner">
         <div className="careers-hero__copy">
           <p className="site-eyebrow">Careers · Join the bench</p>
@@ -142,7 +145,7 @@ function CareersHero() {
         <div className="careers-hero__media">
           <MediaFrame
             src={siteAssets.team}
-            alt="The KanProkaGno team collaborating in the studio"
+            alt="The team at KanProkaGno Innovation Private Limited collaborating in the studio"
             aspect="4 / 5"
             priority
             fallbackLabel="The studio"

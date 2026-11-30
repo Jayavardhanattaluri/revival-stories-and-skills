@@ -88,7 +88,7 @@ export function SiteHeader() {
       </div>
 
       <div className="site-container site-header__inner">
-        <Link className="site-brand" to="/" aria-label="KanProkaGno Innovation home">
+        <Link className="site-brand" to="/" aria-label="KanProkaGno Innovation Private Limited home">
           <BrandLockup />
         </Link>
 
