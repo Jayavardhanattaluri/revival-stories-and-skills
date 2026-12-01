@@ -9,7 +9,7 @@ export const Route = createFileRoute("/products")({
       {
         name: "description",
         content:
-          "Meet the Leaf Board 2.0, a dual-core STM32 + ESP32 development board, and explore the wider KanProkaGno Innovation Private Limited product catalog.",
+          "Meet the Leaf Board 2.0, a dual-core STM32 + ESP32 development board for robotics, IoT, and the classroom, and explore upcoming KanProkaGno hardware.",
       },
       {
         property: "og:title",

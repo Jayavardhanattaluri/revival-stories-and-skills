@@ -1,4 +1,3 @@
-import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -7,48 +6,30 @@ import {
   Bluetooth,
   Bot,
   Check,
-  ChevronLeft,
-  ChevronRight,
   CircuitBoard,
   CloudUpload,
   Cog,
   Cpu,
-  Dumbbell,
   Factory,
   FileText,
   Gauge,
   GraduationCap,
-  House,
-  Laptop,
   Leaf,
   Monitor,
   PlugZap,
-  Search,
   Settings2,
   ShieldCheck,
-  Shirt,
-  SlidersHorizontal,
   ToggleLeft,
   Watch,
   Wifi,
-  X,
 } from "lucide-react";
 
 import { MediaFrame } from "@/components/editorial/media-frame";
 import { Reveal } from "@/components/editorial/reveal";
 import { SectionHeader } from "@/components/editorial/section-header";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { productCatalog, productCategories } from "@/lib/company-content";
 import { leafBoard } from "@/lib/leaf-board";
 import { siteAssets } from "@/lib/site-assets";
-
-const pageSize = 8;
-
-const priceCeiling = Math.max(100, ...productCatalog.map((product) => product.price));
-const priceFloor = Math.min(...productCatalog.map((product) => product.price));
-
-const categories = productCategories.filter((item) => item !== "All");
 
 const featureIcons = {
   wifi: Wifi,
@@ -117,18 +98,6 @@ const orderSteps = [
   },
 ];
 
-function categoryIcon(category: string) {
-  if (category === "Electronics") return Laptop;
-  if (category === "Fashion") return Shirt;
-  if (category === "Home") return House;
-  if (category === "Sports") return Dumbbell;
-  return SlidersHorizontal;
-}
-
-function displayCategory(category: string) {
-  return category === "All" ? "General" : category;
-}
-
 function ShopHero() {
   return (
     <section className="shop-hero" aria-label="Shop and upcoming hardware">
@@ -140,7 +109,7 @@ function ShopHero() {
           </h1>
           <p className="shop-hero__lead">
             Meet the Leaf Board 2.0 — a dual-core STM32 + ESP32 development board for robotics, IoT,
-            and the classroom. The wider catalog is still on the bench; this one is open for
+            and the classroom. The rest of the shop is still on the bench; this one is open for
             pre-order.
           </p>
 
@@ -168,8 +137,8 @@ function ShopHero() {
                 <dd>Leaf Board 2.0</dd>
               </div>
               <div>
-                <dt>Catalog</dt>
-                <dd>{productCatalog.length} items in preview</dd>
+                <dt>Variants</dt>
+                <dd>16 GPIO · 32 GPIO</dd>
               </div>
               <div>
                 <dt>Status</dt>
@@ -525,244 +494,6 @@ function UpcomingSection() {
   );
 }
 
-function CatalogSection() {
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<(typeof productCategories)[number]>("All");
-  const [maxPrice, setMaxPrice] = useState(priceCeiling);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [filtersOpen, setFiltersOpen] = useState(false);
-
-  const filteredProducts = useMemo(
-    () =>
-      productCatalog.filter((product) => {
-        const categoryMatches = category === "All" || product.category === category;
-        const searchMatches = product.name.toLowerCase().includes(search.trim().toLowerCase());
-        return categoryMatches && searchMatches && product.price <= maxPrice;
-      }),
-    [category, maxPrice, search],
-  );
-
-  const pageCount = Math.ceil(filteredProducts.length / pageSize);
-  const activePage = pageCount === 0 ? 1 : Math.min(currentPage, pageCount);
-  const firstItem = (activePage - 1) * pageSize;
-  const visibleProducts = filteredProducts.slice(firstItem, firstItem + pageSize);
-  const isFiltered = category !== "All" || maxPrice !== priceCeiling || search.length > 0;
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [category, maxPrice, search]);
-
-  useEffect(() => {
-    if (!filtersOpen) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setFiltersOpen(false);
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [filtersOpen]);
-
-  function resetFilters() {
-    setCategory("All");
-    setMaxPrice(priceCeiling);
-    setSearch("");
-  }
-
-  return (
-    <section className="site-section shop-catalog" id="catalog">
-      <div className="site-container">
-        <div className="shop-section-head">
-          <SectionHeader
-            eyebrow="Catalog preview"
-            title={
-              <>
-                Browse the <em>collection.</em>
-              </>
-            }
-            description="Every item below is part of the working catalog we are preparing for release. Filter by category or price to narrow the preview."
-          />
-          <p className="shop-section-note">
-            {productCatalog.length} items · Prices in INR · Updated regularly
-          </p>
-        </div>
-
-        <div className="shop-toolbar">
-          <label className="shop-search" htmlFor="product-search">
-            <Search className="shop-search__icon" size={18} strokeWidth={1.75} aria-hidden="true" />
-            <Input
-              id="product-search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              className="site-form-field shop-search__input pl-11"
-              placeholder="Search the catalog"
-            />
-          </label>
-
-          <div className="shop-chips" role="group" aria-label="Filter by category">
-            {productCategories.map((item) => (
-              <button
-                key={item}
-                type="button"
-                className="shop-chip"
-                data-active={category === item}
-                aria-pressed={category === item}
-                onClick={() => setCategory(item)}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-
-          <Button
-            variant="outline"
-            className="shop-filter-button"
-            onClick={() => setFiltersOpen(true)}
-          >
-            <SlidersHorizontal aria-hidden="true" /> Price
-          </Button>
-        </div>
-
-        <div className="shop-status">
-          <p>
-            Showing <strong>{filteredProducts.length}</strong> of {productCatalog.length} products
-          </p>
-          {isFiltered ? (
-            <Button variant="ghost" size="sm" onClick={resetFilters}>
-              Reset filters
-            </Button>
-          ) : null}
-        </div>
-
-        {visibleProducts.length > 0 ? (
-          <div className="shop-grid">
-            {visibleProducts.map((product, index) => {
-              const Icon = categoryIcon(product.category);
-
-              return (
-                <article className="shop-product" key={product.id}>
-                  <div className="shop-product__visual">
-                    <span className="shop-product__index" aria-hidden="true">
-                      {String(firstItem + index + 1).padStart(2, "0")}
-                    </span>
-                    <Icon size={42} strokeWidth={1.25} aria-hidden="true" />
-                    <span className="shop-product__tag">Coming soon</span>
-                  </div>
-                  <div className="shop-product__body">
-                    <p className="shop-product__category">{displayCategory(product.category)}</p>
-                    <h3>{product.name}</h3>
-                    <div className="shop-product__footer">
-                      <p className="shop-product__price">₹{product.price.toFixed(2)}</p>
-                      <span className="shop-product__note">Indicative</span>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="shop-empty">
-            <p>No products match these filters.</p>
-            <Button variant="link" onClick={resetFilters}>
-              Reset filters
-            </Button>
-          </div>
-        )}
-
-        {pageCount > 1 ? (
-          <nav className="shop-pagination" aria-label="Product pages">
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={activePage === 1}
-              onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
-            >
-              <ChevronLeft aria-hidden="true" /> Previous
-            </Button>
-            {Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
-              <Button
-                key={page}
-                variant={page === activePage ? "default" : "outline"}
-                size="sm"
-                aria-current={page === activePage ? "page" : undefined}
-                onClick={() => setCurrentPage(page)}
-              >
-                {page}
-              </Button>
-            ))}
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={activePage === pageCount}
-              onClick={() => setCurrentPage((page) => Math.min(pageCount, page + 1))}
-            >
-              Next <ChevronRight aria-hidden="true" />
-            </Button>
-          </nav>
-        ) : null}
-      </div>
-
-      {filtersOpen ? (
-        <div
-          className="shop-dialog-backdrop"
-          role="presentation"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) setFiltersOpen(false);
-          }}
-        >
-          <section
-            className="site-card shop-filter-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="product-filter-title"
-          >
-            <div className="shop-filter-dialog__head">
-              <div>
-                <p className="site-eyebrow">Narrow the preview</p>
-                <h2 id="product-filter-title">Filter by price</h2>
-              </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Close filters"
-                onClick={() => setFiltersOpen(false)}
-              >
-                <X aria-hidden="true" />
-              </Button>
-            </div>
-
-            <label className="shop-filter-price" htmlFor="product-price">
-              <span>
-                Maximum price <strong>₹{maxPrice}</strong>
-              </span>
-              <input
-                id="product-price"
-                type="range"
-                min={priceFloor}
-                max={priceCeiling}
-                step="10"
-                value={maxPrice}
-                onChange={(event) => setMaxPrice(Number(event.target.value))}
-              />
-              <span className="shop-filter-price__scale" aria-hidden="true">
-                <span>₹{priceFloor}</span>
-                <span>₹{priceCeiling}</span>
-              </span>
-            </label>
-
-            <div className="shop-filter-dialog__actions">
-              <Button variant="outline" onClick={resetFilters}>
-                Reset
-              </Button>
-              <Button onClick={() => setFiltersOpen(false)}>Apply filters</Button>
-            </div>
-          </section>
-        </div>
-      ) : null}
-    </section>
-  );
-}
-
 function ProcessSection() {
   return (
     <section className="site-section shop-steps" aria-label="How ordering works">
@@ -834,7 +565,6 @@ export function ProductsPage() {
       <LeafApplications />
       <LeafResources />
       <UpcomingSection />
-      <CatalogSection />
       <ProcessSection />
       <ShopCta />
     </>
