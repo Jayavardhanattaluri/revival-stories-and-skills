@@ -19,5 +19,6 @@ export const siteAssets = {
   roboticsTraining: "/images/robotics-training.jpg",
   cyberTraining: "/images/cyber-training.jpg",
   developmentTraining: "/images/development-training.jpg",
+  leafBoard: "/images/leaf-board.png",
   team: "/images/team.jpg",
 } as const;

@@ -5,16 +5,19 @@ import { ProductsPage } from "@/components/pages/products-page";
 export const Route = createFileRoute("/products")({
   head: () => ({
     meta: [
-      { title: "Products | KanProkaGno Innovation Private Limited" },
+      { title: "Leaf Board 2.0 & Products | KanProkaGno Innovation Private Limited" },
       {
         name: "description",
         content:
-          "Browse the KanProkaGno Innovation Private Limited product catalog and filter by category and price.",
+          "Meet the Leaf Board 2.0, a dual-core STM32 + ESP32 development board, and explore the wider KanProkaGno Innovation Private Limited product catalog.",
       },
-      { property: "og:title", content: "Products | KanProkaGno Innovation Private Limited" },
+      {
+        property: "og:title",
+        content: "Leaf Board 2.0 & Products | KanProkaGno Innovation Private Limited",
+      },
       {
         property: "og:description",
-        content: "Explore the KanProkaGno Innovation Private Limited product catalog.",
+        content: "Meet the Leaf Board 2.0 and explore upcoming KanProkaGno hardware.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
