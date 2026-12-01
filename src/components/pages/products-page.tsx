@@ -24,12 +24,10 @@ import {
   Wifi,
 } from "lucide-react";
 
-import { MediaFrame } from "@/components/editorial/media-frame";
 import { Reveal } from "@/components/editorial/reveal";
 import { SectionHeader } from "@/components/editorial/section-header";
 import { Button } from "@/components/ui/button";
 import { leafBoard } from "@/lib/leaf-board";
-import { siteAssets } from "@/lib/site-assets";
 
 const featureIcons = {
   wifi: Wifi,
@@ -56,30 +54,6 @@ const applicationIcons = {
   environment: Leaf,
 } as const;
 
-const upcomingHardware = [
-  {
-    title: "IoT & embedded kits",
-    meta: "Sensors · Edge devices",
-    description: "Boards, sensors, and edge components for teams prototyping connected products.",
-    image: siteAssets.iotTraining,
-    imageAlt: "Electronic components and embedded boards used in IoT prototyping",
-  },
-  {
-    title: "Aerial systems",
-    meta: "Airframes · Payloads",
-    description: "Flight-ready frames, controller stacks, and payload mounts for aerial work.",
-    image: siteAssets.droneTraining,
-    imageAlt: "A drone used for aerial inspection and training",
-  },
-  {
-    title: "Robotics & automation",
-    meta: "Controllers · Lab kits",
-    description: "Actuators, controllers, and lab kits for automation courses and pilot builds.",
-    image: siteAssets.roboticsTraining,
-    imageAlt: "A robotics arm used in an automation lab",
-  },
-];
-
 const orderSteps = [
   {
     title: "Reserve your board",
@@ -100,7 +74,7 @@ const orderSteps = [
 
 function ShopHero() {
   return (
-    <section className="shop-hero" aria-label="Shop and upcoming hardware">
+    <section className="shop-hero" aria-label="Shop and flagship hardware">
       <div className="site-container shop-hero__inner">
         <div className="shop-hero__copy">
           <p className="site-eyebrow">Shop · Flagship hardware</p>
@@ -109,8 +83,7 @@ function ShopHero() {
           </h1>
           <p className="shop-hero__lead">
             Meet the Leaf Board 2.0 — a dual-core STM32 + ESP32 development board for robotics, IoT,
-            and the classroom. The rest of the shop is still on the bench; this one is open for
-            pre-order.
+            and the classroom. One board, open for pre-order now.
           </p>
 
           <div className="shop-hero__actions">
@@ -449,51 +422,6 @@ function LeafResources() {
   );
 }
 
-function UpcomingSection() {
-  return (
-    <section className="site-section shop-featured" aria-label="Upcoming hardware">
-      <div className="site-container">
-        <div className="shop-section-head">
-          <SectionHeader
-            eyebrow="Upcoming hardware"
-            title={
-              <>
-                Three more lines on the <em>bench.</em>
-              </>
-            }
-            description="Each line starts from work we already do — connected systems, aerial technology, and automation — and turns it into hardware you can put to use."
-          />
-          <p className="shop-section-note">
-            Pre-orders open with each release. Register interest to be first in line.
-          </p>
-        </div>
-
-        <div className="shop-featured__grid">
-          {upcomingHardware.map((item, index) => (
-            <Reveal key={item.title} delay={index * 80} className="shop-feature">
-              <MediaFrame
-                src={item.image}
-                alt={item.imageAlt}
-                aspect="4 / 3"
-                fallbackLabel={item.title}
-              />
-              <div className="shop-feature__body">
-                <p className="shop-feature__meta">{item.meta}</p>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <Link to="/" hash="contact" className="shop-feature__link">
-                  Register interest
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function ProcessSection() {
   return (
     <section className="site-section shop-steps" aria-label="How ordering works">
@@ -564,7 +492,6 @@ export function ProductsPage() {
       <LeafVariants />
       <LeafApplications />
       <LeafResources />
-      <UpcomingSection />
       <ProcessSection />
       <ShopCta />
     </>
