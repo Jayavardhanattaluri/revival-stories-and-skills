@@ -64,15 +64,21 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
+  /*
+   * Palette is derived from the brand mark: #17150f ink on a warm white
+   * cutout. Every accent is a neutral tint of that one value, so the
+   * legacy token names (clay, moss, sage, gold) now resolve to warm greys
+   * rather than the earlier orange and green.
+   */
   --paper: #f7f2e8;
   --paper-deep: #efe7d8;
   --ink: #17150f;
   --ink-soft: #2b2820;
-  --clay: #b94e2a;
-  --clay-deep: #8e3a1d;
-  --moss: #2e5a49;
-  --sage: #dce5d8;
-  --gold: #a9852f;
+  --clay: #6f6759;
+  --clay-deep: #3d382f;
+  --moss: #3d382f;
+  --sage: #e7e1d5;
+  --gold: #8b8274;
   --line: #d9cfbe;
   --muted-ink: #6b6458;
 
@@ -85,7 +91,7 @@
   --primary: var(--ink);
   --primary-foreground: var(--paper);
   --secondary: var(--sage);
-  --secondary-foreground: #244a3c;
+  --secondary-foreground: #17150f;
   --muted: var(--paper-deep);
   --muted-foreground: var(--muted-ink);
   --accent: var(--clay);
@@ -107,7 +113,7 @@
   --footer-fg: #f4eee2;
   --footer-muted: rgb(244 238 226 / 68%);
   --footer-line: rgb(244 238 226 / 18%);
-  --footer-accent: #e0906b;
+  --footer-accent: #d8d0c1;
 
   --elevation-soft: 0 1px 2px rgb(23 21 15 / 6%), 0 12px 32px -12px rgb(23 21 15 / 12%);
   --elevation-raised: 0 2px 4px rgb(23 21 15 / 6%), 0 24px 64px -24px rgb(23 21 15 / 22%);
@@ -123,11 +129,11 @@
   --paper-deep: #1b1915;
   --ink: #f4eee2;
   --ink-soft: #d8d0c1;
-  --clay: #e07a52;
-  --clay-deep: #f0a184;
-  --moss: #86b39e;
-  --sage: #22352c;
-  --gold: #d6b25f;
+  --clay: #c6bdad;
+  --clay-deep: #ece6da;
+  --moss: #c6bdad;
+  --sage: #26231c;
+  --gold: #b3aa9b;
   --line: #332f27;
   --muted-ink: #b8af9f;
 
@@ -139,8 +145,8 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: #17150f;
-  --secondary: #22352c;
-  --secondary-foreground: #dce5d8;
+  --secondary: #26231c;
+  --secondary-foreground: #ece6da;
   --muted: #24211b;
   --muted-foreground: var(--muted-ink);
   --accent: var(--clay);
@@ -162,7 +168,7 @@
   --footer-fg: #f4eee2;
   --footer-muted: rgb(244 238 226 / 64%);
   --footer-line: rgb(244 238 226 / 16%);
-  --footer-accent: #e0906b;
+  --footer-accent: #d8d0c1;
 
   --elevation-soft: 0 1px 2px rgb(0 0 0 / 22%), 0 12px 32px -12px rgb(0 0 0 / 28%);
   --elevation-raised: 0 2px 4px rgb(0 0 0 / 22%), 0 24px 64px -24px rgb(0 0 0 / 42%);
@@ -186,8 +192,8 @@
     min-width: 320px;
     background-color: var(--background);
     background-image:
-      radial-gradient(1100px 520px at 8% -8%, rgb(185 78 42 / 5.5%), transparent 62%),
-      radial-gradient(900px 480px at 92% 2%, rgb(46 90 73 / 4.5%), transparent 58%),
+      radial-gradient(1100px 520px at 8% -8%, rgb(23 21 15 / 5%), transparent 62%),
+      radial-gradient(900px 480px at 92% 2%, rgb(23 21 15 / 3.5%), transparent 58%),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
     background-repeat: no-repeat, no-repeat, repeat;
     background-size:
@@ -207,8 +213,8 @@
 
   .dark body {
     background-image:
-      radial-gradient(1100px 520px at 8% -8%, rgb(224 122 82 / 7%), transparent 62%),
-      radial-gradient(900px 480px at 92% 2%, rgb(134 179 158 / 5%), transparent 58%);
+      radial-gradient(1100px 520px at 8% -8%, rgb(244 238 226 / 5%), transparent 62%),
+      radial-gradient(900px 480px at 92% 2%, rgb(244 238 226 / 3.5%), transparent 58%);
   }
 
   h1,
@@ -1792,13 +1798,13 @@
     position: relative;
     border-block: 1px solid rgb(244 238 226 / 10%);
     background:
-      radial-gradient(800px 500px at 100% 0%, rgb(185 78 42 / 16%), transparent 65%),
-      radial-gradient(700px 480px at 0% 100%, rgb(46 90 73 / 18%), transparent 65%), #17150f;
+      radial-gradient(800px 500px at 100% 0%, rgb(244 238 226 / 8%), transparent 65%),
+      radial-gradient(700px 480px at 0% 100%, rgb(244 238 226 / 6%), transparent 65%), #17150f;
     color: #f4eee2;
   }
 
   .training-ink .site-eyebrow {
-    color: #e0906b;
+    color: #d8d0c1;
   }
 
   .training-ink__head {
@@ -1818,7 +1824,7 @@
   }
 
   .training-ink__title em {
-    color: #e0906b;
+    color: #d8d0c1;
     font-style: italic;
   }
 
@@ -1856,7 +1862,7 @@
 
   .training-card:hover {
     transform: translateY(-4px);
-    border-color: rgb(224 144 107 / 45%);
+    border-color: rgb(216 208 193 / 45%);
     background: rgb(255 255 255 / 5%);
   }
 
@@ -1908,7 +1914,7 @@
   }
 
   .training-card__subtitle {
-    color: #e0906b;
+    color: #d8d0c1;
     font-family: var(--font-mono-family);
     font-size: 0.5625rem;
     letter-spacing: 0.14em;
@@ -1942,7 +1948,7 @@
   }
 
   .training-card__link svg {
-    color: #e0906b;
+    color: #d8d0c1;
     transition: transform 200ms var(--ease-out);
   }
 
@@ -2133,12 +2139,12 @@
     flex-direction: column;
     padding: clamp(1.75rem, 4vw, 3rem);
     background:
-      radial-gradient(600px 400px at 100% 0%, rgb(185 78 42 / 18%), transparent 65%), #17150f;
+      radial-gradient(600px 400px at 100% 0%, rgb(244 238 226 / 8%), transparent 65%), #17150f;
     color: #f4eee2;
   }
 
   .contact-split__aside .site-eyebrow {
-    color: #e0906b;
+    color: #d8d0c1;
   }
 
   .contact-split__title {
@@ -2151,7 +2157,7 @@
   }
 
   .contact-split__title em {
-    color: #e0906b;
+    color: #d8d0c1;
     font-style: italic;
   }
 
@@ -2177,7 +2183,7 @@
   .contact-split__details svg {
     flex-shrink: 0;
     margin-top: 0.2rem;
-    color: #e0906b;
+    color: #d8d0c1;
   }
 
   .contact-split__details span {
@@ -2196,7 +2202,7 @@
   }
 
   .contact-split__details a:hover {
-    color: #e0906b;
+    color: #d8d0c1;
   }
 
   .contact-split__map {
@@ -2745,7 +2751,7 @@
   .credentials-band {
     padding-block: clamp(2.5rem, 5vw, 3.75rem);
     background:
-      radial-gradient(700px 380px at 100% 0%, rgb(185 78 42 / 18%), transparent 65%), #17150f;
+      radial-gradient(700px 380px at 100% 0%, rgb(244 238 226 / 8%), transparent 65%), #17150f;
     color: #f4eee2;
   }
 
@@ -2758,7 +2764,7 @@
   }
 
   .credentials-band__head .site-eyebrow {
-    color: #e0906b;
+    color: #d8d0c1;
   }
 
   .credentials-band__head > p:not(.site-eyebrow) {
@@ -3052,8 +3058,8 @@
     overflow: hidden;
     border-top: 1px solid rgb(244 238 226 / 10%);
     background:
-      radial-gradient(700px 420px at 100% 0%, rgb(185 78 42 / 20%), transparent 62%),
-      radial-gradient(560px 380px at 0% 100%, rgb(46 90 73 / 20%), transparent 65%), #17150f;
+      radial-gradient(700px 420px at 100% 0%, rgb(244 238 226 / 9%), transparent 62%),
+      radial-gradient(560px 380px at 0% 100%, rgb(244 238 226 / 6%), transparent 65%), #17150f;
     color: #f4eee2;
     padding-block: clamp(3.5rem, 7vw, 5.5rem);
   }
@@ -3065,7 +3071,7 @@
   }
 
   .shop-cta .site-eyebrow {
-    color: #e0906b;
+    color: #d8d0c1;
   }
 
   .shop-cta h2 {
@@ -3078,7 +3084,7 @@
   }
 
   .shop-cta h2 em {
-    color: #e0906b;
+    color: #d8d0c1;
     font-style: italic;
   }
 
@@ -3455,8 +3461,8 @@
     overflow: hidden;
     border-top: 1px solid rgb(244 238 226 / 10%);
     background:
-      radial-gradient(720px 420px at 100% 0%, rgb(46 90 73 / 24%), transparent 62%),
-      radial-gradient(560px 380px at 0% 100%, rgb(185 78 42 / 18%), transparent 65%), #17150f;
+      radial-gradient(720px 420px at 100% 0%, rgb(244 238 226 / 7%), transparent 62%),
+      radial-gradient(560px 380px at 0% 100%, rgb(244 238 226 / 8%), transparent 65%), #17150f;
     color: #f4eee2;
     padding-block: clamp(3.5rem, 7vw, 5.5rem);
   }
@@ -3468,7 +3474,7 @@
   }
 
   .careers-cta .site-eyebrow {
-    color: #9bc7b0;
+    color: #d8d0c1;
   }
 
   .careers-cta h2 {
@@ -3481,7 +3487,7 @@
   }
 
   .careers-cta h2 em {
-    color: #e0906b;
+    color: #d8d0c1;
     font-style: italic;
   }
 
