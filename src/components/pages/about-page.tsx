@@ -175,6 +175,40 @@ function MissionSection() {
   );
 }
 
+function BrandSection() {
+  return (
+    <section
+      className="site-section about-brand"
+      id="brand"
+      aria-label="The company logo and palette"
+    >
+      <div className="site-container about-brand__inner">
+        <div className="about-brand__logo">
+          <img
+            src={siteAssets.logoFull}
+            alt="KanProkaGno logo: an orange K beside a sun, with the wordmark and the line Skyward Innovations, Grounded in Wellness"
+            width={1500}
+            height={500}
+            loading="lazy"
+            decoding="async"
+          />
+          <p>The company mark, wordmark, and signature line.</p>
+        </div>
+
+        <SectionHeader
+          eyebrow="Our identity"
+          title={
+            <>
+              Sun above, roots <em>below.</em>
+            </>
+          }
+          description="The logo carries the whole idea: an orange K and a rising sun for the ambition, a green wordmark for the ground we build for, and a warm brown for the honesty in between. Skyward innovations, grounded in wellness."
+        />
+      </div>
+    </section>
+  );
+}
+
 function PrinciplesSection() {
   return (
     <section className="site-section principles-section" id="principles">
@@ -309,6 +343,7 @@ export function AboutPage() {
     <>
       <AboutHero />
       <MissionSection />
+      <BrandSection />
       <PrinciplesSection />
       <ShowcaseSection />
       <CredentialsBand />

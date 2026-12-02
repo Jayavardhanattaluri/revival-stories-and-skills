@@ -17,7 +17,7 @@ const buttonVariants = cva(
         ghost: "text-foreground hover:bg-muted",
         link: "text-clay-deep underline-offset-4 hover:underline",
         glass:
-          "border border-[color:rgb(244_238_226_/_0.45)] bg-[color:rgb(244_238_226_/_0.94)] text-[#17150f] backdrop-blur-md hover:border-[color:rgb(244_238_226_/_0.7)] hover:bg-[color:rgb(244_238_226)]",
+          "border border-[color:rgb(255_246_236_/_0.45)] bg-[color:rgb(255_246_236_/_0.94)] text-[#3b2c25] backdrop-blur-md hover:border-[color:rgb(255_246_236_/_0.7)] hover:bg-[color:rgb(255_246_236)]",
         footer:
           "border border-white/20 bg-transparent text-[color:var(--footer-fg)] hover:border-white/35 hover:bg-white/10 hover:text-[color:var(--footer-fg)]",
       },

@@ -8,6 +8,7 @@
 export const siteAssets = {
   logo: "/brand/kanprokagno-mark.svg",
   logoMark: "/brand/kanprokagno-mark.svg",
+  logoFull: "/brand/kanprokagno-logo.svg",
   iotHero: "/images/iot-hero.jpg",
   droneHero: "/images/drone-hero.jpg",
   conceptService: "/images/concept-service.jpg",

@@ -23,7 +23,7 @@ export function ThemeToggle() {
 
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (themeColor) {
-      themeColor.content = next === "dark" ? "#12110e" : "#f7f2e8";
+      themeColor.content = next === "dark" ? "#17100c" : "#fbf6f0";
     }
 
     setTheme(next);
