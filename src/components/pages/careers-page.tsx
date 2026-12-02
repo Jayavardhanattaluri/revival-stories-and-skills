@@ -267,6 +267,42 @@ function RoleFamiliesSection() {
   );
 }
 
+function InternshipSection() {
+  return (
+    <section className="site-section careers-internships" id="internships">
+      <div className="site-container careers-internships__inner">
+        <SectionHeader
+          eyebrow="Internships"
+          title={
+            <>
+              Learn on live <em>hardware.</em>
+            </>
+          }
+          description="Three internship tracks run alongside the studio: PCB Design, IoT & Robotics, and AIoT. You get a named mentor, real boards, and a bench task instead of a take-home essay."
+        />
+
+        <div className="site-board careers-internships__board">
+          <p className="site-eyebrow">Open tracks</p>
+          <ul className="careers-internships__tracks">
+            <li>PCB Design</li>
+            <li>IoT &amp; Robotics</li>
+            <li>AIoT</li>
+          </ul>
+          <p className="careers-internships__note">
+            Apply with your resume in one form. Applications are reviewed on a rolling basis.
+          </p>
+          <Button asChild size="lg">
+            <Link to="/internships">
+              Apply for an internship
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function HiringProcessSection() {
   return (
     <section className="site-section careers-process" aria-label="Hiring process">
@@ -336,6 +372,7 @@ export function CareersPage() {
       <CareersHero />
       <CultureSection />
       <RoleFamiliesSection />
+      <InternshipSection />
       <HiringProcessSection />
       <CareersCta />
     </>

@@ -23,6 +23,7 @@ const primaryLinks = [
 ] as const;
 
 const exploreLinks = [
+  { label: "Internships", to: "/internships" },
   { label: "R&D and training", to: "/", hash: "training" },
   { label: "Our services", to: "/", hash: "services" },
   { label: "Contact us", to: "/", hash: "contact" },
@@ -88,7 +89,11 @@ export function SiteHeader() {
       </div>
 
       <div className="site-container site-header__inner">
-        <Link className="site-brand" to="/" aria-label="KanProkaGno Innovation Private Limited home">
+        <Link
+          className="site-brand"
+          to="/"
+          aria-label="KanProkaGno Innovation Private Limited home"
+        >
           <BrandLockup />
         </Link>
 
@@ -125,7 +130,7 @@ export function SiteHeader() {
                 <DropdownMenuItem key={item.label} asChild>
                   <Link
                     to={item.to}
-                    hash={item.hash}
+                    {...("hash" in item ? { hash: item.hash } : {})}
                     className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm text-foreground focus:bg-muted focus:text-foreground"
                   >
                     {item.label}

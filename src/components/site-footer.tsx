@@ -83,6 +83,9 @@ export function SiteFooter() {
                 <Link to="/blogs">Blog</Link>
               </li>
               <li>
+                <Link to="/internships">Internships</Link>
+              </li>
+              <li>
                 <Link to="/" hash="training">
                   R&amp;D
                 </Link>
