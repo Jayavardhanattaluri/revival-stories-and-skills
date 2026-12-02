@@ -10,7 +10,7 @@ const organizationSchema = {
   name: "KanProkaGno Innovation Private Limited",
   legalName: "KanProkaGno Innovation Private Limited",
   url: "https://prokagno.co.in",
-  logo: "https://prokagno.co.in/brand/kanprokagno-mark.svg",
+  logo: "https://prokagno.co.in/brand/kanprokagno-logo.png",
   foundingDate: "2023",
   contactPoint: {
     "@type": "ContactPoint",

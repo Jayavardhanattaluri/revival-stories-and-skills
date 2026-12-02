@@ -1169,6 +1169,18 @@
     height: 2.25rem;
   }
 
+  .site-header__inner {
+    gap: 1rem;
+  }
+
+  .brand-lockup__mark {
+    height: 1.85rem;
+  }
+
+  .brand-lockup__name {
+    font-size: 1.06rem;
+  }
+
   .site-footer__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1211,7 +1223,7 @@
   }
 
   .brand-lockup__mark {
-    width: 2.05rem;
+    width: auto;
     height: 2.05rem;
     flex-shrink: 0;
     transition: transform 320ms var(--ease-out);
@@ -1252,7 +1264,7 @@
   }
 
   .brand-lockup--lg .brand-lockup__mark {
-    width: 2.75rem;
+    width: auto;
     height: 2.75rem;
   }
 
@@ -1265,7 +1277,7 @@
   }
 
   .brand-lockup--on-dark .brand-lockup__mark {
-    opacity: 0.95;
+    opacity: 1;
   }
 
   .brand-lockup--on-dark .brand-lockup__name {
@@ -1277,7 +1289,7 @@
   }
 
   .dark .site-brand .brand-lockup__mark {
-    opacity: 0.95;
+    opacity: 1;
   }
 
   .smart-image-fallback {
@@ -4877,7 +4889,7 @@
     padding: clamp(1.25rem, 3vw, 2.25rem);
     border: 1px solid var(--line);
     border-radius: var(--radius-panel);
-    background: #fffdfa;
+    background: #ffffff;
     box-shadow: var(--elevation-soft);
   }
 

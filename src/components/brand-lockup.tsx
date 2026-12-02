@@ -23,6 +23,8 @@ export function BrandLockup({ className, tone = "default", size = "default" }: B
         src={siteAssets.logoMark}
         alt=""
         aria-hidden="true"
+        width={848}
+        height={530}
         decoding="async"
       />
       <span className="brand-lockup__type">

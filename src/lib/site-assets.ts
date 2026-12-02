@@ -6,9 +6,9 @@
  * Keep the keys stable — pages and content modules import from here.
  */
 export const siteAssets = {
-  logo: "/brand/kanprokagno-mark.svg",
-  logoMark: "/brand/kanprokagno-mark.svg",
-  logoFull: "/brand/kanprokagno-logo.svg",
+  logo: "/brand/kanprokagno-mark.png",
+  logoMark: "/brand/kanprokagno-mark.png",
+  logoFull: "/brand/kanprokagno-logo.png",
   iotHero: "/images/iot-hero.jpg",
   droneHero: "/images/drone-hero.jpg",
   conceptService: "/images/concept-service.jpg",

@@ -186,10 +186,9 @@ function BrandSection() {
         <div className="about-brand__logo">
           <img
             src={siteAssets.logoFull}
-            alt="KanProkaGno logo: an orange K beside a sun, with the wordmark and the line Skyward Innovations, Grounded in Wellness"
-            width={1500}
-            height={500}
-            loading="lazy"
+            alt="The KanProkaGno logo: a large orange K and a sun inside a bracket, the KAN PROKAGNO wordmark, a globe held in two hands, and the line Skyward Innovations, Grounded in Wellness."
+            width={1654}
+            height={667}
             decoding="async"
           />
           <p>The company mark, wordmark, and signature line.</p>
