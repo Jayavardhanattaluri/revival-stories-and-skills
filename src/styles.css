@@ -1173,12 +1173,8 @@
     gap: 1rem;
   }
 
-  .brand-lockup__mark {
-    height: 1.85rem;
-  }
-
-  .brand-lockup__name {
-    font-size: 1.06rem;
+  .brand-lockup__logo {
+    height: 3rem;
   }
 
   .site-footer__grid {
@@ -1218,78 +1214,30 @@
   .brand-lockup {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
     color: var(--ink);
   }
 
-  .brand-lockup__mark {
+  .brand-lockup__logo {
+    display: block;
     width: auto;
-    height: 2.05rem;
-    flex-shrink: 0;
+    height: 3.6rem;
+    padding: 0.3rem 0.45rem;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgb(59 44 37 / 8%);
     transition: transform 320ms var(--ease-out);
   }
 
-  .brand-lockup:hover .brand-lockup__mark {
-    transform: rotate(-6deg);
+  .brand-lockup:hover .brand-lockup__logo {
+    transform: translateY(-1px);
   }
 
-  .brand-lockup__type {
-    display: grid;
-    gap: 0.18rem;
-    line-height: 1;
+  .brand-lockup--lg .brand-lockup__logo {
+    height: 4.6rem;
   }
 
-  .brand-lockup__name {
-    color: var(--ink);
-    font-family: var(--font-display-family);
-    font-size: 1.18rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    white-space: nowrap;
-  }
-
-  .brand-lockup__descriptor {
-    max-width: 14rem;
-    color: var(--clay-deep);
-    font-family: var(--font-mono-family);
-    font-size: 0.5rem;
-    font-weight: 500;
-    letter-spacing: 0.28em;
-    line-height: 1.35;
-    text-transform: uppercase;
-  }
-
-  .brand-lockup--lg {
-    gap: 0.85rem;
-  }
-
-  .brand-lockup--lg .brand-lockup__mark {
-    width: auto;
-    height: 2.75rem;
-  }
-
-  .brand-lockup--lg .brand-lockup__name {
-    font-size: 1.65rem;
-  }
-
-  .brand-lockup--lg .brand-lockup__descriptor {
-    font-size: 0.5625rem;
-  }
-
-  .brand-lockup--on-dark .brand-lockup__mark {
-    opacity: 1;
-  }
-
-  .brand-lockup--on-dark .brand-lockup__name {
-    color: var(--footer-fg);
-  }
-
-  .brand-lockup--on-dark .brand-lockup__descriptor {
-    color: var(--footer-accent);
-  }
-
-  .dark .site-brand .brand-lockup__mark {
-    opacity: 1;
+  .brand-lockup--on-dark .brand-lockup__logo {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
   }
 
   .smart-image-fallback {
@@ -2406,14 +2354,6 @@
 
   .cta-band__glass {
     width: 100%;
-  }
-
-  .brand-lockup__name {
-    font-size: 1.05rem;
-  }
-
-  .brand-lockup--lg .brand-lockup__name {
-    font-size: 1.4rem;
   }
 }
 
@@ -3583,20 +3523,6 @@
 
   .careers-cta__actions {
     justify-content: flex-end;
-  }
-}
-
-/* Keep the full legal name lockup within narrow headers */
-@layer components {
-  @media (max-width: 480px) {
-    .brand-lockup__name {
-      font-size: 1rem;
-    }
-
-    .brand-lockup__descriptor {
-      font-size: 0.4375rem;
-      letter-spacing: 0.16em;
-    }
   }
 }
 

@@ -19,18 +19,13 @@ export function BrandLockup({ className, tone = "default", size = "default" }: B
       )}
     >
       <img
-        className="brand-lockup__mark"
-        src={siteAssets.logoMark}
+        className="brand-lockup__logo"
+        src={siteAssets.logoFull}
         alt=""
-        aria-hidden="true"
-        width={848}
-        height={530}
+        width={1654}
+        height={667}
         decoding="async"
       />
-      <span className="brand-lockup__type">
-        <span className="brand-lockup__name">KanProkaGno</span>
-        <span className="brand-lockup__descriptor">Innovation Private Limited</span>
-      </span>
     </span>
   );
 }
